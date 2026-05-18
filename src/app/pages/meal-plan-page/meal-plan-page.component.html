@@ -2,22 +2,48 @@
   <div class="page-header">
     <div class="header-left">
       <h1 class="page-title">Your Weekly Plan</h1>
-      <p class="page-subtitle">Click any slot to add a meal</p>
+      <p class="page-subtitle">Tap a slot to add a recipe</p>
     </div>
     @if (mealPlanService.totalMeals() > 0) {
-      <button type="button" class="btn-ghost btn-small" (click)="clearAll()">Clear All</button>
+      <button type="button" class="btn-ghost btn-small" (click)="clearAll()">Clear all</button>
     }
   </div>
 
+  @if (mealPlanService.totalMeals() > 0) {
+    <div class="search-bar">
+      <div class="search-wrapper">
+        <span class="search-icon" aria-hidden="true">
+          <app-icon name="search" [size]="16" [strokeWidth]="2" />
+        </span>
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Find a planned meal..."
+          [value]="searchQuery()"
+          (input)="onSearch($event)"
+          aria-label="Search planned meals"
+        />
+        @if (searchQuery()) {
+          <button type="button" class="clear-btn" (click)="clearSearch()" aria-label="Clear search">
+            <app-icon name="close" [size]="14" [strokeWidth]="2" />
+          </button>
+        }
+      </div>
+    </div>
+  }
+
   @if (mealPlanService.totalMeals() === 0) {
-    <app-empty-state message="No meals planned yet — tap a slot to add your first recipe" icon="📅" />
+    <app-empty-state message="No meals planned yet — head to Recipes or tap a slot to add one." icon="calendar" />
   }
 
   <div class="plan-grid">
     @for (day of days; track day) {
-      <div class="day-card">
+      <div class="day-card" [class.day-card--dimmed]="!isDayMatch(day)">
         <div class="day-header">
-          <span class="day-label">{{ dayLabels[day] }}</span>
+          <span class="day-label">
+            <span class="day-label-full">{{ dayLabels[day] }}</span>
+            <span class="day-label-short">{{ dayShortLabels[day] }}</span>
+          </span>
           @if (getMealsCountForDay(day) > 0) {
             <span class="day-count">{{ getMealsCountForDay(day) }}</span>
           }
@@ -26,17 +52,19 @@
           @for (mealType of mealTypes; track mealType) {
             <div class="meal-type-section">
               <div class="meal-type-label">
-                <span>{{ mealEmojis[mealType] }}</span>
+                <span class="meal-type-icon" aria-hidden="true">
+                  <app-icon [name]="mealIcons[mealType]" [size]="12" [strokeWidth]="1.75" />
+                </span>
                 <span>{{ mealLabels[mealType] }}</span>
               </div>
               @if (getMealsForDayMeal(day, mealType).length === 0) {
                 <button type="button" class="slot-add-btn" (click)="openAddDialog(day, mealType)">
-                  <span>+</span>
+                  <app-icon name="plus" [size]="14" [strokeWidth]="2" />
                   <span>Add meal</span>
                 </button>
               }
               @for (entry of getMealsForDayMeal(day, mealType); track entry.id) {
-                <div class="meal-entry">
+                <div class="meal-entry" [class.meal-entry--match]="searchQuery() && isEntryMatch(entry.id)">
                   <span class="meal-name">{{ getRecipeName(entry.recipeId) }}</span>
                   <div class="meal-controls">
                     <input
@@ -46,8 +74,11 @@
                       (change)="onServingsInput(entry.id, $event)"
                       min="1"
                       max="50"
+                      aria-label="Servings"
                     />
-                    <button type="button" class="remove-btn" (click)="removeMeal(entry.id)" aria-label="Remove">&times;</button>
+                    <button type="button" class="remove-btn" (click)="removeMeal(entry.id)" aria-label="Remove meal">
+                      <app-icon name="close" [size]="12" [strokeWidth]="2" />
+                    </button>
                   </div>
                 </div>
               }

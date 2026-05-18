@@ -6,17 +6,51 @@
     </div>
     @if (hasItems()) {
       <div class="export-buttons">
-        <button type="button" class="btn-ghost btn-small" (click)="onExportCSV()">📥 Download CSV</button>
-        <button type="button" class="btn-ghost btn-small" (click)="onExportJSON()">📥 Download JSON</button>
+        <button type="button" class="btn-ghost btn-small" (click)="onExportCSV()" aria-label="Download as CSV">
+          <app-icon name="download" [size]="14" [strokeWidth]="2" />
+          <span>CSV</span>
+        </button>
+        <button type="button" class="btn-ghost btn-small" (click)="onExportJSON()" aria-label="Download as JSON">
+          <app-icon name="download" [size]="14" [strokeWidth]="2" />
+          <span>JSON</span>
+        </button>
       </div>
     }
   </div>
 
+  @if (hasItems()) {
+    <div class="toolbar">
+      <div class="search-wrapper">
+        <span class="search-icon" aria-hidden="true">
+          <app-icon name="search" [size]="16" [strokeWidth]="2" />
+        </span>
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Search items or recipes..."
+          [value]="searchQuery()"
+          (input)="onSearch($event)"
+          aria-label="Search shopping list"
+        />
+        @if (searchQuery()) {
+          <button type="button" class="clear-btn" (click)="clearSearch()" aria-label="Clear search">
+            <app-icon name="close" [size]="14" [strokeWidth]="2" />
+          </button>
+        }
+      </div>
+      <span class="count">
+        {{ filteredShoppingList().length }} of {{ shoppingList().length }}
+      </span>
+    </div>
+  }
+
   @if (!hasItems()) {
-    <app-empty-state message="Add meals to generate your shopping list 🛒" icon="🛒" />
+    <app-empty-state message="Add meals to your plan to generate your shopping list." icon="cart" />
+  } @else if (filteredShoppingList().length === 0) {
+    <app-empty-state message="No items match your search." icon="search" />
   } @else {
     <div class="table-container">
-      <app-shopping-list-table [items]="shoppingList()" />
+      <app-shopping-list-table [items]="filteredShoppingList()" />
     </div>
     <div class="generated-at">
       Generated: {{ generatedDate() }}

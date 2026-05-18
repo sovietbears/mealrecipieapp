@@ -53,11 +53,11 @@
   }
 
   @if (hasError()) {
-    <app-empty-state message="Failed to load recipes. Please refresh and try again." icon="😕" />
+    <app-empty-state message="Failed to load recipes. Please refresh and try again." icon="alert" />
   }
 
   @if (!isLoading() && filteredRecipes().length === 0) {
-    <app-empty-state message="No recipes found. Try a different search or filter." icon="🔍" />
+    <app-empty-state message="No recipes found. Try a different search or filter." icon="search" />
   }
 
   <div class="recipe-grid">
@@ -71,4 +71,12 @@
   </div>
 
   <router-outlet />
+
+  @if (showAddDialog() && dialogRecipeId() != null) {
+    <app-add-meal-dialog
+      [initialRecipeId]="dialogRecipeId()"
+      (close)="closeAddDialog()"
+      (added)="onMealAdded()"
+    />
+  }
 </div>

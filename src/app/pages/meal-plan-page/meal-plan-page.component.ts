@@ -8,9 +8,10 @@ import {
 import {
   MEAL_TYPES,
   DAY_LABELS,
+  DAY_SHORT_LABELS,
   DAYS,
   MEAL_LABELS,
-  MEAL_EMOJIS,
+  MEAL_ICONS,
   DayOfWeek,
   MealType,
 } from '../../models/meal-plan.model';
@@ -18,11 +19,12 @@ import { MealPlanService } from '../../services/meal-plan.service';
 import { RecipeService } from '../../services/recipe.service';
 import { AddMealDialogComponent } from '../../components/add-meal-dialog/add-meal-dialog.component';
 import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
+import { IconComponent } from '../../components/icon/icon.component';
 
 @Component({
   selector: 'app-meal-plan-page',
   standalone: true,
-  imports: [AddMealDialogComponent, EmptyStateComponent],
+  imports: [AddMealDialogComponent, EmptyStateComponent, IconComponent],
   templateUrl: './meal-plan-page.component.html',
   styleUrl: './meal-plan-page.component.scss',
 })
@@ -36,15 +38,54 @@ export class MealPlanPageComponent {
 
   days = DAYS;
   dayLabels = DAY_LABELS;
+  dayShortLabels = DAY_SHORT_LABELS;
   mealTypes = MEAL_TYPES;
   mealLabels = MEAL_LABELS;
-  mealEmojis = MEAL_EMOJIS;
+  mealIcons = MEAL_ICONS;
 
   showDialog = signal(false);
   dialogDay = signal<DayOfWeek>('mon');
   dialogMealType = signal<MealType>('dinner');
 
+  searchQuery = signal('');
+
   recipes = computed(() => this.recipeService.recipes.value() ?? []);
+
+  matchingEntryIds = computed(() => {
+    const q = this.searchQuery().trim().toLowerCase();
+    if (!q) return null;
+    const recipeMap = new Map(this.recipes().map((r) => [r.id, r.name.toLowerCase()]));
+    const ids = new Set<string>();
+    for (const entry of this.mealPlanService.mealPlan()) {
+      const name = recipeMap.get(entry.recipeId);
+      if (name && name.includes(q)) ids.add(entry.id);
+    }
+    return ids;
+  });
+
+  isEntryMatch(entryId: string): boolean {
+    const ids = this.matchingEntryIds();
+    return ids ? ids.has(entryId) : true;
+  }
+
+  isDayMatch(day: string): boolean {
+    const ids = this.matchingEntryIds();
+    if (!ids) return true;
+    for (const mt of this.mealTypes) {
+      for (const e of this.mealPlanService.getEntriesForDayMeal(day as DayOfWeek, mt)) {
+        if (ids.has(e.id)) return true;
+      }
+    }
+    return false;
+  }
+
+  onSearch(event: Event): void {
+    this.searchQuery.set((event.target as HTMLInputElement).value);
+  }
+
+  clearSearch(): void {
+    this.searchQuery.set('');
+  }
 
   getMealsCountForDay(day: string): number {
     return this.mealTypes.reduce(

@@ -1,5 +1,13 @@
 @if (recipe(); as r) {
   <app-recipe-detail [recipe]="r" (close)="onClose()" (addToPlan)="onAddToPlan()" />
+
+  @if (showAddDialog()) {
+    <app-add-meal-dialog
+      [initialRecipeId]="r.id"
+      (close)="closeAddDialog()"
+      (added)="onMealAdded()"
+    />
+  }
 } @else {
   <div class="not-found">Recipe not found</div>
 }

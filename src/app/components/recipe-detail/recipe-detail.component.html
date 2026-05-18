@@ -2,7 +2,9 @@
   <div class="detail-backdrop" (click)="goBack()"></div>
 
   <div class="detail-content">
-    <button type="button" class="close-btn" (click)="goBack()" aria-label="Close recipe details">&times;</button>
+    <button type="button" class="close-btn" (click)="goBack()" aria-label="Close recipe details">
+      <app-icon name="close" [size]="16" [strokeWidth]="2" />
+    </button>
 
     <div class="detail-hero" [class]="'detail-hero detail-hero--' + recipe().category.toLowerCase().replace(' ', '-')">
       @if (recipe().image) {
@@ -33,11 +35,20 @@
 
         <div class="detail-meta">
           @if (recipe().cookTime) {
-            <span class="meta-tag">⏱ {{ recipe().cookTime }}</span>
+            <span class="meta-tag">
+              <app-icon name="clock" [size]="13" [strokeWidth]="2" />
+              <span>{{ recipe().cookTime }}</span>
+            </span>
           }
-          <span class="meta-tag">🍽 {{ servingsText() }}</span>
+          <span class="meta-tag">
+            <app-icon name="plate" [size]="13" [strokeWidth]="2" />
+            <span>{{ servingsText() }}</span>
+          </span>
           @if (recipe().cookingMethod) {
-            <span class="meta-tag">🔥 {{ recipe().cookingMethod }}</span>
+            <span class="meta-tag">
+              <app-icon name="flame" [size]="13" [strokeWidth]="2" />
+              <span>{{ recipe().cookingMethod }}</span>
+            </span>
           }
         </div>
       </div>

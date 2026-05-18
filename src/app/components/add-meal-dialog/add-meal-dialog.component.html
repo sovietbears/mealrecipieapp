@@ -1,30 +1,67 @@
 <div class="dialog-overlay" (click)="onCancel()"></div>
 
-<div class="dialog-content">
-  <h2 class="dialog-title">Add to your week</h2>
-
-  <div class="form-section">
-    <label class="form-label">Recipe</label>
-    <div class="recipe-grid">
-      @for (recipe of recipes(); track recipe.id) {
-        <button
-          type="button"
-          class="recipe-option"
-          [class.recipe-option--selected]="selectedRecipeId() === recipe.id"
-          (click)="onSelectRecipe(recipe)"
-        >
-          <span class="recipe-option__name">{{ recipe.name }}</span>
-          <span class="recipe-option__category">{{ recipe.category }}</span>
-        </button>
-      }
-    </div>
+<div class="dialog-content" role="dialog" aria-labelledby="add-meal-title">
+  <div class="dialog-head">
+    <h2 class="dialog-title" id="add-meal-title">Add to your week</h2>
+    <button type="button" class="dialog-close" (click)="onCancel()" aria-label="Close">
+      <app-icon name="close" [size]="18" [strokeWidth]="2" />
+    </button>
   </div>
+
+  @if (recipeLocked() && selectedRecipe(); as r) {
+    <div class="selected-recipe">
+      <span class="form-label">Recipe</span>
+      <div class="selected-recipe-card">
+        <span class="selected-recipe-card__name">{{ r.name }}</span>
+        <span class="selected-recipe-card__category">{{ r.category }}</span>
+      </div>
+    </div>
+  } @else {
+    <div class="form-section">
+      <label class="form-label" for="add-meal-search">Recipe</label>
+      <div class="search-wrapper">
+        <span class="search-icon" aria-hidden="true">
+          <app-icon name="search" [size]="15" [strokeWidth]="2" />
+        </span>
+        <input
+          id="add-meal-search"
+          type="search"
+          class="search-input"
+          placeholder="Search recipes..."
+          [value]="searchQuery()"
+          (input)="onSearch($event)"
+        />
+        @if (searchQuery()) {
+          <button type="button" class="clear-btn" (click)="clearSearch()" aria-label="Clear search">
+            <app-icon name="close" [size]="13" [strokeWidth]="2" />
+          </button>
+        }
+      </div>
+
+      <div class="recipe-grid">
+        @for (recipe of filteredRecipes(); track recipe.id) {
+          <button
+            type="button"
+            class="recipe-option"
+            [class.recipe-option--selected]="selectedRecipeId() === recipe.id"
+            (click)="onSelectRecipe(recipe)"
+          >
+            <span class="recipe-option__name">{{ recipe.name }}</span>
+            <span class="recipe-option__category">{{ recipe.category }}</span>
+          </button>
+        }
+        @if (filteredRecipes().length === 0) {
+          <p class="recipe-empty">No recipes match "{{ searchQuery() }}"</p>
+        }
+      </div>
+    </div>
+  }
 
   @if (selectedRecipeId() != null) {
     <div class="form-row">
       <div class="form-field">
-        <label class="form-label">Day</label>
-        <select [value]="selectedDay()" (change)="selectedDay.set($any($event.target).value)">
+        <label class="form-label" for="add-meal-day">Day</label>
+        <select id="add-meal-day" [value]="selectedDay()" (change)="selectedDay.set($any($event.target).value)">
           @for (day of days; track day) {
             <option [value]="day">{{ dayLabels[day] }}</option>
           }
@@ -32,8 +69,8 @@
       </div>
 
       <div class="form-field">
-        <label class="form-label">Meal</label>
-        <select [value]="selectedMealType()" (change)="selectedMealType.set($any($event.target).value)">
+        <label class="form-label" for="add-meal-mealtype">Meal</label>
+        <select id="add-meal-mealtype" [value]="selectedMealType()" (change)="selectedMealType.set($any($event.target).value)">
           @for (type of mealTypes; track type) {
             <option [value]="type">{{ mealLabels[type] }}</option>
           }
@@ -41,8 +78,9 @@
       </div>
 
       <div class="form-field">
-        <label class="form-label">Servings</label>
+        <label class="form-label" for="add-meal-servings">Servings</label>
         <input
+          id="add-meal-servings"
           type="number"
           [value]="servings()"
           (change)="onServingsInput($event)"
@@ -56,7 +94,7 @@
   <div class="dialog-actions">
     <button type="button" class="btn-ghost" (click)="onCancel()">Cancel</button>
     <button type="button" class="btn-primary" (click)="onAdd()" [disabled]="selectedRecipeId() == null">
-      Add to Plan
+      Add to plan
     </button>
   </div>
 </div>

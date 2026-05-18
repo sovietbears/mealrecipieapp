@@ -9,7 +9,7 @@
 
   &:focus-within {
     border-color: var(--color-primary-light);
-    box-shadow: 0 0 0 3px rgba(232, 106, 51, 0.1);
+    box-shadow: 0 0 0 3px var(--color-primary-ring);
   }
 }
 

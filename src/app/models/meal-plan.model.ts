@@ -22,6 +22,16 @@ export const DAY_LABELS: Record<DayOfWeek, string> = {
   sun: 'Sunday',
 };
 
+export const DAY_SHORT_LABELS: Record<DayOfWeek, string> = {
+  mon: 'Mon',
+  tue: 'Tue',
+  wed: 'Wed',
+  thu: 'Thu',
+  fri: 'Fri',
+  sat: 'Sat',
+  sun: 'Sun',
+};
+
 export const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack'];
 
 export const MEAL_LABELS: Record<MealType, string> = {
@@ -31,9 +41,9 @@ export const MEAL_LABELS: Record<MealType, string> = {
   snack: 'Snack',
 };
 
-export const MEAL_EMOJIS: Record<MealType, string> = {
-  breakfast: '🌅',
-  lunch: '🌞',
-  dinner: '🌙',
-  snack: '🍪',
+export const MEAL_ICONS: Record<MealType, 'sunrise' | 'sun' | 'moon' | 'cookie'> = {
+  breakfast: 'sunrise',
+  lunch: 'sun',
+  dinner: 'moon',
+  snack: 'cookie',
 };
