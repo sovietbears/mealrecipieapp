@@ -1,12 +1,36 @@
 <div class="dialog-overlay" (click)="onCancel()"></div>
 
-<div class="dialog-content">
-  <h2 class="dialog-title">Add to your week</h2>
+<div class="dialog-content" role="dialog" aria-labelledby="add-meal-title">
+  <div class="dialog-head">
+    <h2 class="dialog-title" id="add-meal-title">Add to your week</h2>
+    <button type="button" class="dialog-close" (click)="onCancel()" aria-label="Close">
+      <app-icon name="close" [size]="18" [strokeWidth]="2" />
+    </button>
+  </div>
 
   <div class="form-section">
-    <label class="form-label">Recipe</label>
+    <label class="form-label" for="add-meal-search">Recipe</label>
+    <div class="search-wrapper">
+      <span class="search-icon" aria-hidden="true">
+        <app-icon name="search" [size]="15" [strokeWidth]="2" />
+      </span>
+      <input
+        id="add-meal-search"
+        type="search"
+        class="search-input"
+        placeholder="Search recipes..."
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+      />
+      @if (searchQuery()) {
+        <button type="button" class="clear-btn" (click)="clearSearch()" aria-label="Clear search">
+          <app-icon name="close" [size]="13" [strokeWidth]="2" />
+        </button>
+      }
+    </div>
+
     <div class="recipe-grid">
-      @for (recipe of recipes(); track recipe.id) {
+      @for (recipe of filteredRecipes(); track recipe.id) {
         <button
           type="button"
           class="recipe-option"
@@ -16,6 +40,9 @@
           <span class="recipe-option__name">{{ recipe.name }}</span>
           <span class="recipe-option__category">{{ recipe.category }}</span>
         </button>
+      }
+      @if (filteredRecipes().length === 0) {
+        <p class="recipe-empty">No recipes match "{{ searchQuery() }}"</p>
       }
     </div>
   </div>
@@ -56,7 +83,7 @@
   <div class="dialog-actions">
     <button type="button" class="btn-ghost" (click)="onCancel()">Cancel</button>
     <button type="button" class="btn-primary" (click)="onAdd()" [disabled]="selectedRecipeId() == null">
-      Add to Plan
+      Add to plan
     </button>
   </div>
 </div>

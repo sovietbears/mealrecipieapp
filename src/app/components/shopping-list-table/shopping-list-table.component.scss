@@ -125,3 +125,24 @@
     white-space: nowrap;
   }
 }
+
+/* ── Mobile compact view: hide From column (still in expand panel) ── */
+@media (max-width: 560px) {
+  .shopping-table {
+    th, td { padding: 0.55rem 0.5rem; }
+  }
+
+  .col-check {
+    padding-left: 0.75rem !important;
+    width: 32px;
+  }
+
+  th.col-from, td.col-from { display: none; }
+
+  .col-amount,
+  .col-unit {
+    font-size: var(--text-xs);
+  }
+
+  .sources { padding-left: 1rem; }
+}

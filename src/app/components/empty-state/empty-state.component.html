@@ -1,4 +1,6 @@
 <div class="empty-state">
-  <div class="icon">{{ icon() }}</div>
+  <div class="icon-wrap">
+    <app-icon [name]="icon()" [size]="32" [strokeWidth]="1.5" />
+  </div>
   <p class="message">{{ message() }}</p>
 </div>

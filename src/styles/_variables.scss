@@ -1,57 +1,57 @@
 :root {
-  /* Core palette */
-  --color-bg: #fdf8f3;
-  --color-bg-secondary: #f5ede2;
+  /* Core palette — soft off-white, paper-like */
+  --color-bg: #f7f5f0;
+  --color-bg-secondary: #efece4;
   --color-surface: #ffffff;
   --color-surface-elevated: #ffffff;
-  --color-surface-hover: #faf5ef;
+  --color-surface-hover: #f3f0e9;
 
-  /* Primary — warm orange */
-  --color-primary: #e86a33;
-  --color-primary-dark: #c4552a;
-  --color-primary-light: #f4a574;
-  --color-primary-xlight: #fde8d8;
+  /* Primary — muted sage green */
+  --color-primary: #6b8e6e;
+  --color-primary-dark: #4f7253;
+  --color-primary-light: #9bb59e;
+  --color-primary-xlight: #e3ece2;
 
-  /* Secondary — forest green */
-  --color-secondary: #4a7c59;
-  --color-secondary-dark: #3a6347;
-  --color-secondary-light: #7aaa8a;
-  --color-secondary-xlight: #dff0e6;
+  /* Secondary — warm terracotta */
+  --color-secondary: #b86b4b;
+  --color-secondary-dark: #94553a;
+  --color-secondary-light: #d49379;
+  --color-secondary-xlight: #f1dccf;
 
-  /* Accent — warm tan */
-  --color-accent: #d4a373;
-  --color-accent-dark: #b8845a;
-  --color-accent-xlight: #f5e8d8;
+  /* Accent — soft clay */
+  --color-accent: #c89b7b;
+  --color-accent-dark: #a87a5a;
+  --color-accent-xlight: #f0e2d3;
 
-  /* Text */
-  --color-text: #1e1e1e;
-  --color-text-secondary: #3d3d3d;
-  --color-text-muted: #6b6b6b;
-  --color-text-faint: #a0a0a0;
+  /* Text — deep slate */
+  --color-text: #21241f;
+  --color-text-secondary: #3f433c;
+  --color-text-muted: #6d716a;
+  --color-text-faint: #9a9e97;
 
   /* Borders */
-  --color-border: #e8ddd0;
-  --color-border-strong: #d0c4b2;
+  --color-border: #e3dfd4;
+  --color-border-strong: #c8c3b5;
 
   /* Semantic */
-  --color-star: #f4b942;
-  --color-error: #d94646;
-  --color-success: #4a7c59;
+  --color-star: #d4a437;
+  --color-error: #b94646;
+  --color-success: #6b8e6e;
 
   /* Category colours */
-  --color-snack: #d4a373;
-  --color-snack-light: #f5e8d8;
-  --color-general: #4a7c59;
-  --color-general-light: #dff0e6;
-  --color-refuel: #e86a33;
-  --color-refuel-light: #fde8d8;
+  --color-snack: #c89b7b;
+  --color-snack-light: #f0e2d3;
+  --color-general: #6b8e6e;
+  --color-general-light: #e3ece2;
+  --color-refuel: #b86b4b;
+  --color-refuel-light: #f1dccf;
 
-  /* Shadows */
-  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.07);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.13);
-  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.18);
+  /* Shadows — softer, less drop */
+  --shadow-xs: 0 1px 2px rgba(40, 36, 28, 0.04);
+  --shadow-sm: 0 2px 6px rgba(40, 36, 28, 0.05);
+  --shadow-md: 0 4px 14px rgba(40, 36, 28, 0.07);
+  --shadow-lg: 0 8px 28px rgba(40, 36, 28, 0.09);
+  --shadow-xl: 0 20px 56px rgba(40, 36, 28, 0.13);
 
   /* Radii */
   --radius-sm: 8px;
@@ -64,61 +64,69 @@
   --transition-fast: 0.12s ease;
   --transition-base: 0.18s ease;
   --transition-slow: 0.28s ease;
+
+  /* Focus ring colour */
+  --color-primary-ring: rgba(107, 142, 110, 0.18);
+  --color-secondary-ring: rgba(184, 107, 75, 0.18);
 }
 
 /* ── Dark theme ────────────────────────────────────────────── */
 [data-theme='dark'] {
   /* Core palette */
-  --color-bg: #171511;
-  --color-bg-secondary: #201d18;
-  --color-surface: #26231e;
-  --color-surface-elevated: #2c2924;
-  --color-surface-hover: #2a2722;
+  --color-bg: #16181a;
+  --color-bg-secondary: #1d2022;
+  --color-surface: #23272a;
+  --color-surface-elevated: #292d31;
+  --color-surface-hover: #2a2e32;
 
-  /* Primary — warm orange (slightly boosted for dark bg) */
-  --color-primary: #f07a44;
-  --color-primary-dark: #d46530;
-  --color-primary-light: #e68a5c;
-  --color-primary-xlight: #3d2618;
+  /* Primary — sage tuned brighter for dark bg */
+  --color-primary: #8aaa8d;
+  --color-primary-dark: #6f9072;
+  --color-primary-light: #a4bea7;
+  --color-primary-xlight: #243029;
 
-  /* Secondary — forest green */
-  --color-secondary: #5a8e69;
-  --color-secondary-dark: #497756;
-  --color-secondary-light: #6a9e78;
-  --color-secondary-xlight: #1e2a22;
+  /* Secondary — terracotta tuned for dark bg */
+  --color-secondary: #d08263;
+  --color-secondary-dark: #b56b4d;
+  --color-secondary-light: #df9b81;
+  --color-secondary-xlight: #36241d;
 
-  /* Accent — warm tan */
-  --color-accent: #d4a373;
-  --color-accent-dark: #b8845a;
-  --color-accent-xlight: #352a1f;
+  /* Accent — clay */
+  --color-accent: #c89b7b;
+  --color-accent-dark: #a87a5a;
+  --color-accent-xlight: #2e2419;
 
   /* Text */
-  --color-text: #e8e4dd;
-  --color-text-secondary: #c5c0b8;
-  --color-text-muted: #9a948c;
-  --color-text-faint: #6e6a63;
+  --color-text: #e8e6df;
+  --color-text-secondary: #c4c2bb;
+  --color-text-muted: #98968f;
+  --color-text-faint: #6e6c66;
 
   /* Borders */
-  --color-border: #3a3630;
-  --color-border-strong: #4e4942;
+  --color-border: #383b3e;
+  --color-border-strong: #4d5054;
 
   /* Semantic */
-  --color-star: #f4b942;
-  --color-error: #e85d5d;
-  --color-success: #5a8e69;
+  --color-star: #d4a437;
+  --color-error: #d76a6a;
+  --color-success: #8aaa8d;
 
   /* Category colours */
-  --color-snack: #d4a373;
-  --color-snack-light: #352a1f;
-  --color-general: #5a8e69;
-  --color-general-light: #1e2a22;
-  --color-refuel: #f07a44;
-  --color-refuel-light: #3d2618;
+  --color-snack: #c89b7b;
+  --color-snack-light: #2e2419;
+  --color-general: #8aaa8d;
+  --color-general-light: #243029;
+  --color-refuel: #d08263;
+  --color-refuel-light: #36241d;
 
   /* Shadows — use darker, subtler shadows for dark bg */
-  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.24);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.32);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.38);
-  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.45);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.22);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.26);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.36);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.42);
+
+  /* Focus ring colour */
+  --color-primary-ring: rgba(138, 170, 141, 0.24);
+  --color-secondary-ring: rgba(208, 130, 99, 0.24);
 }

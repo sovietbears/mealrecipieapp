@@ -17,6 +17,7 @@ import { IngredientListComponent } from '../ingredient-list/ingredient-list.comp
 import { MethodStepsComponent } from '../method-steps/method-steps.component';
 import { CategoryBadgeComponent } from '../category-badge/category-badge.component';
 import { CategoryIconComponent } from '../category-icon/category-icon.component';
+import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'app-recipe-detail',
@@ -27,6 +28,7 @@ import { CategoryIconComponent } from '../category-icon/category-icon.component'
     MethodStepsComponent,
     CategoryBadgeComponent,
     CategoryIconComponent,
+    IconComponent,
   ],
   templateUrl: './recipe-detail.component.html',
   styleUrl: './recipe-detail.component.scss',
