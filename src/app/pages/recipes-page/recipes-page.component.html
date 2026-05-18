@@ -71,4 +71,12 @@
   </div>
 
   <router-outlet />
+
+  @if (showAddDialog() && dialogRecipeId() != null) {
+    <app-add-meal-dialog
+      [initialRecipeId]="dialogRecipeId()"
+      (close)="closeAddDialog()"
+      (added)="onMealAdded()"
+    />
+  }
 </div>

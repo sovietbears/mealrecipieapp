@@ -7,13 +7,13 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { RecipeService } from '../../services/recipe.service';
-import { MealPlanService } from '../../services/meal-plan.service';
 import { RecipeDetailComponent } from '../../components/recipe-detail/recipe-detail.component';
+import { AddMealDialogComponent } from '../../components/add-meal-dialog/add-meal-dialog.component';
 
 @Component({
   selector: 'app-recipe-detail-route',
   standalone: true,
-  imports: [RecipeDetailComponent],
+  imports: [RecipeDetailComponent, AddMealDialogComponent],
   templateUrl: './recipe-detail-route.component.html',
   styleUrl: './recipe-detail-route.component.scss',
 })
@@ -22,19 +22,23 @@ export class RecipeDetailRouteComponent {
 
   private router = inject(Router);
   private recipeService = inject(RecipeService);
-  private mealPlanService = inject(MealPlanService);
 
   recipe = computed(() => this.recipeService.findById(this.id())());
+
+  showAddDialog = signal(false);
 
   onAddToPlan(): void {
     const r = this.recipe();
     if (!r) return;
-    this.mealPlanService.addMeal({
-      recipeId: r.id,
-      day: 'mon',
-      mealType: 'dinner',
-      servings: r.servings,
-    });
+    this.showAddDialog.set(true);
+  }
+
+  closeAddDialog(): void {
+    this.showAddDialog.set(false);
+  }
+
+  onMealAdded(): void {
+    this.showAddDialog.set(false);
     this.router.navigate(['/plan']);
   }
 

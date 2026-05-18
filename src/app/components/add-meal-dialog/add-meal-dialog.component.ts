@@ -25,8 +25,10 @@ import { IconComponent } from '../icon/icon.component';
 })
 export class AddMealDialogComponent implements OnInit, OnDestroy {
   close = output<void>();
+  added = output<void>();
   initialDay = input<DayOfWeek>('mon');
   initialMealType = input<MealType>('dinner');
+  initialRecipeId = input<number | null>(null);
 
   private recipeService = inject(RecipeService);
   private mealPlanService = inject(MealPlanService);
@@ -53,9 +55,25 @@ export class AddMealDialogComponent implements OnInit, OnDestroy {
     );
   });
 
+  selectedRecipe = computed(() => {
+    const id = this.selectedRecipeId();
+    if (id == null) return null;
+    return this.recipes().find((r) => r.id === id) ?? null;
+  });
+
+  recipeLocked = computed(() => this.initialRecipeId() != null);
+
   constructor() {
     effect(() => this.selectedDay.set(this.initialDay()));
     effect(() => this.selectedMealType.set(this.initialMealType()));
+    effect(() => {
+      const id = this.initialRecipeId();
+      if (id != null) {
+        const recipe = this.recipes().find((r) => r.id === id);
+        this.selectedRecipeId.set(id);
+        if (recipe) this.servings.set(recipe.servings);
+      }
+    });
   }
 
   ngOnInit(): void {
@@ -107,6 +125,7 @@ export class AddMealDialogComponent implements OnInit, OnDestroy {
       servings: servingsVal,
     });
 
+    this.added.emit();
     this.close.emit();
   }
 

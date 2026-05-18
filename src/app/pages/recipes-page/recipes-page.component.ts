@@ -3,10 +3,10 @@ import { RouterOutlet } from '@angular/router';
 import { Router } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { RecipeService } from '../../services/recipe.service';
-import { MealPlanService } from '../../services/meal-plan.service';
 import { Recipe, RecipeCategory } from '../../models/recipe.model';
 import { RecipeCardComponent } from '../../components/recipe-card/recipe-card.component';
 import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
+import { AddMealDialogComponent } from '../../components/add-meal-dialog/add-meal-dialog.component';
 
 @Component({
   selector: 'app-recipes-page',
@@ -15,17 +15,20 @@ import { EmptyStateComponent } from '../../components/empty-state/empty-state.co
     RouterOutlet,
     RecipeCardComponent,
     EmptyStateComponent,
+    AddMealDialogComponent,
   ],
   templateUrl: './recipes-page.component.html',
   styleUrl: './recipes-page.component.scss',
 })
 export class RecipesPageComponent {
   private recipeService = inject(RecipeService);
-  private mealPlanService = inject(MealPlanService);
   private router = inject(Router);
 
   searchQuery = signal('');
   selectedCategory = signal<RecipeCategory | 'all'>('all');
+
+  showAddDialog = signal(false);
+  dialogRecipeId = signal<number | null>(null);
 
   recipes = computed(() => this.recipeService.recipes.value() ?? []);
   isLoading = computed(() => this.recipeService.recipes.isLoading());
@@ -77,12 +80,16 @@ export class RecipesPageComponent {
   }
 
   onAddToPlanFromPopup(recipe: Recipe): void {
-    this.mealPlanService.addMeal({
-      recipeId: recipe.id,
-      day: 'mon',
-      mealType: 'dinner',
-      servings: recipe.servings,
-    });
+    this.dialogRecipeId.set(recipe.id);
+    this.showAddDialog.set(true);
+  }
+
+  closeAddDialog(): void {
+    this.showAddDialog.set(false);
+    this.dialogRecipeId.set(null);
+  }
+
+  onMealAdded(): void {
     this.router.navigate(['/plan']);
   }
 }
