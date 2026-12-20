@@ -97,7 +97,8 @@
 
   @media (min-width: 768px) {
     aspect-ratio: 16 / 7;
-    max-height: 380px;
+    /* Leave most of the sheet for the recipe, especially in landscape. */
+    max-height: min(340px, 30dvh);
   }
 
   /* iPhone on its side: keep room for the recipe itself. */
