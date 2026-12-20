@@ -1,13 +1,15 @@
 @if (recipe(); as r) {
-  <app-recipe-detail [recipe]="r" (close)="onClose()" (addToPlan)="onAddToPlan()" />
-
-  @if (showAddDialog()) {
-    <app-add-meal-dialog
-      [initialRecipeId]="r.id"
-      (close)="closeAddDialog()"
-      (added)="onMealAdded()"
-    />
-  }
-} @else {
-  <div class="not-found">Recipe not found</div>
+  <app-recipe-detail [recipe]="r" (closed)="onClosed()" />
+} @else if (notFound()) {
+  <dialog appModal #modal="modal" class="sheet not-found" aria-labelledby="nf-title" (closed)="onClosed()">
+    <span class="sheet__grabber" aria-hidden="true"></span>
+    <div class="sheet__body not-found__body">
+      <span class="not-found__icon"><app-icon name="search" [size]="28" /></span>
+      <h2 id="nf-title">Recipe not found</h2>
+      <p>This recipe may have been removed or the link is incomplete.</p>
+    </div>
+    <div class="sheet__foot">
+      <button type="button" class="btn-primary btn-block" (click)="modal.close()">Browse recipes</button>
+    </div>
+  </dialog>
 }

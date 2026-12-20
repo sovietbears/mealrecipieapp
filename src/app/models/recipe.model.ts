@@ -1,3 +1,5 @@
+import type { MealType } from './meal-plan.model';
+
 export interface Recipe {
   id: number;
   name: string;
@@ -9,6 +11,8 @@ export interface Recipe {
   cookingMethod?: string;
   servings: number;
   note?: string;
+  /** Meal slot this recipe is normally eaten at; pre-selected when planning. */
+  suggestedMeal?: MealType;
   ingredients: Ingredient[];
   method: MethodStep[];
 }
@@ -16,6 +20,12 @@ export interface Recipe {
 export const DEFAULT_SERVINGS = 4;
 
 export type RecipeCategory = 'Snack' | 'General Meal' | 'Refuel Meal';
+
+export const CATEGORY_LABELS: Record<RecipeCategory, string> = {
+  'General Meal': 'General',
+  'Refuel Meal': 'Refuel',
+  Snack: 'Snack',
+};
 
 export interface Ingredient {
   item: string;
@@ -35,5 +45,8 @@ export interface MethodStep {
 export interface ScaledIngredient extends Ingredient {
   scaledAmount: number;
   originalAmount: number;
-  display: string;
+  /** Quantity text, e.g. "200g", "2 tsp", "½", "To taste". */
+  quantity: string;
+  /** Ingredient name, pluralised to match the quantity. */
+  name: string;
 }

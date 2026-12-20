@@ -1,27 +1,18 @@
-import { Recipe } from './recipe.model';
+import type { Aisle } from '../utils/ingredients';
 
 export interface ShoppingListItem {
-  item: string;
-  totalAmount: number;
-  unit: string;
-  sources: ShoppingSource[];
+  /** Stable key used to remember ticked items between visits. */
+  key: string;
+  name: string;
+  /** Combined quantity, e.g. "650g", "3 tbsp + 25g", "To taste". */
+  quantity: string;
+  aisle: Aisle;
+  recipes: string[];
+  /** Added by hand rather than coming from a planned recipe. */
+  extra?: boolean;
 }
 
-export interface ShoppingSource {
-  recipeName: string;
-  amount: number;
-  unit: string;
-}
-
-export interface ShoppingListExport {
-  generatedAt: string;
-  mealPlanSummary: MealPlanSummary[];
-  shoppingList: ShoppingListItem[];
-}
-
-export interface MealPlanSummary {
-  recipeName: string;
-  servings: number;
-  day: string;
-  mealType: string;
+export interface ShoppingListGroup {
+  aisle: Aisle;
+  items: ShoppingListItem[];
 }

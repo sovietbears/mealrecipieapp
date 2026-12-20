@@ -1,74 +1,35 @@
 <header class="app-header">
-  <div class="header-inner">
-    <button type="button" class="logo" (click)="navigate('/recipes')" aria-label="Go to recipes">
-      <span class="logo-icon" aria-hidden="true">
-        <app-icon name="utensils" [size]="20" [strokeWidth]="1.75" />
+  <div class="app-header__inner">
+    <a class="brand" routerLink="/recipes" aria-label="MealPlanner home">
+      <span class="brand__mark" aria-hidden="true">
+        <app-icon name="utensils" [size]="18" [strokeWidth]="2" />
       </span>
-      <span class="logo-text">MealPlanner</span>
-    </button>
+      <span class="brand__name" aria-hidden="true">MealPlanner</span>
+    </a>
 
-    <nav class="tabs" role="tablist" aria-label="Primary">
-      <button
-        type="button"
-        role="tab"
-        [attr.aria-selected]="isActive('recipes')"
-        class="tab"
-        [class.tab--active]="isActive('recipes')"
-        (click)="navigate('/recipes')"
-      >
-        <span class="tab-icon" aria-hidden="true">
-          <app-icon name="plate" [size]="16" [strokeWidth]="1.75" />
-        </span>
-        <span class="tab-label">Recipes</span>
-      </button>
-
-      <button
-        type="button"
-        role="tab"
-        [attr.aria-selected]="isActive('plan')"
-        class="tab"
-        [class.tab--active]="isActive('plan')"
-        (click)="navigate('/plan')"
-      >
-        <span class="tab-icon" aria-hidden="true">
-          <app-icon name="calendar" [size]="16" [strokeWidth]="1.75" />
-        </span>
-        <span class="tab-label">Plan</span>
-        @if (mealPlanService.totalMeals() > 0) {
-          <span class="badge">{{ mealPlanService.totalMeals() }}</span>
+    <nav class="nav" aria-label="Main">
+      <ul role="list">
+        @for (item of items; track item.path) {
+          <li>
+            <a
+              class="nav__link"
+              [routerLink]="item.path"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+            >
+              <app-icon [name]="item.icon" [size]="18" />
+              <span>{{ item.label }}<span class="visually-hidden">{{ badgeLabel(item) }}</span></span>
+              @if (badgeCount(item); as n) {
+                <span class="nav__badge" aria-hidden="true">{{ n }}</span>
+              }
+            </a>
+          </li>
         }
-      </button>
-
-      <button
-        type="button"
-        role="tab"
-        [attr.aria-selected]="isActive('list')"
-        class="tab"
-        [class.tab--active]="isActive('list')"
-        (click)="navigate('/list')"
-      >
-        <span class="tab-icon" aria-hidden="true">
-          <app-icon name="cart" [size]="16" [strokeWidth]="1.75" />
-        </span>
-        <span class="tab-label">List</span>
-        @if (mealPlanService.totalMeals() > 0) {
-          <span class="badge">{{ mealPlanService.totalMeals() }}</span>
-        }
-      </button>
+      </ul>
     </nav>
 
-    <button
-      type="button"
-      class="theme-toggle"
-      [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
-      [attr.title]="themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
-      (click)="toggleTheme()"
-    >
-      @if (themeService.theme() === 'dark') {
-        <app-icon name="sun" [size]="18" [strokeWidth]="1.75" />
-      } @else {
-        <app-icon name="moon" [size]="18" [strokeWidth]="1.75" />
-      }
+    <button type="button" class="icon-btn theme-toggle" [attr.aria-label]="themeLabel()" [attr.title]="themeLabel()" (click)="theme.toggle()">
+      <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="20" />
     </button>
   </div>
 </header>

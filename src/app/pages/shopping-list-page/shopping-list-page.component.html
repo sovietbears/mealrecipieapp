@@ -1,59 +1,152 @@
-<div class="shopping-list-page">
-  <div class="page-header">
-    <div class="header-left">
-      <h1 class="page-title">Your Shopping List</h1>
-      <p class="page-subtitle">Everything you need for the week</p>
+<div class="page list-page">
+  <header class="page-header">
+    <div>
+      <h1 id="page-title" class="page-title" tabindex="-1">Shopping list</h1>
+      <p class="page-subtitle">{{ subtitle() }}</p>
     </div>
-    @if (hasItems()) {
-      <div class="export-buttons">
-        <button type="button" class="btn-ghost btn-small" (click)="onExportCSV()" aria-label="Download as CSV">
-          <app-icon name="download" [size]="14" [strokeWidth]="2" />
-          <span>CSV</span>
+    @if (total()) {
+      <div class="actions no-print" role="group" aria-label="Share or save the list">
+        @if (canShare) {
+          <button type="button" class="btn-primary" (click)="share()">
+            <app-icon name="share" [size]="18" />
+            Share
+          </button>
+        }
+        <button type="button" [class]="canShare ? 'btn-ghost' : 'btn-primary'" (click)="copy()">
+          <app-icon name="copy" [size]="18" />
+          Copy
         </button>
-        <button type="button" class="btn-ghost btn-small" (click)="onExportJSON()" aria-label="Download as JSON">
-          <app-icon name="download" [size]="14" [strokeWidth]="2" />
-          <span>JSON</span>
+        <button type="button" class="btn-ghost" (click)="print()">
+          <app-icon name="print" [size]="18" />
+          Print
+        </button>
+        <button type="button" class="btn-ghost" (click)="downloadCsv()">
+          <app-icon name="download" [size]="18" />
+          CSV<span class="visually-hidden"> file</span>
         </button>
       </div>
     }
-  </div>
+  </header>
 
-  @if (hasItems()) {
-    <div class="toolbar">
-      <div class="search-wrapper">
-        <span class="search-icon" aria-hidden="true">
-          <app-icon name="search" [size]="16" [strokeWidth]="2" />
-        </span>
-        <input
-          type="search"
-          class="search-input"
-          placeholder="Search items or recipes..."
-          [value]="searchQuery()"
-          (input)="onSearch($event)"
-          aria-label="Search shopping list"
-        />
-        @if (searchQuery()) {
-          <button type="button" class="clear-btn" (click)="clearSearch()" aria-label="Clear search">
-            <app-icon name="close" [size]="14" [strokeWidth]="2" />
-          </button>
+  @if (isLoading()) {
+    <p class="loading" role="status">Building your list…</p>
+  } @else {
+    @if (total()) {
+      <section class="progress card-surface no-print" aria-label="Progress">
+        <div class="progress__top">
+          <p class="progress__label" aria-live="polite">
+            @if (allDone()) {
+              <app-icon name="check-circle" [size]="20" class="progress__done-icon" />
+              <strong>All done!</strong> Enjoy your cooking.
+            } @else {
+              <strong class="tabular">{{ list.checkedCount() }}</strong> of <span class="tabular">{{ total() }}</span> items ticked
+            }
+          </p>
+          <div class="progress__tools">
+            <button
+              type="button"
+              class="chip chip--sm"
+              [attr.aria-pressed]="list.hideChecked()"
+              (click)="list.hideChecked.set(!list.hideChecked())"
+            >
+              <app-icon name="eye-off" [size]="16" />
+              Hide ticked
+            </button>
+            @if (list.checkedCount()) {
+              <button type="button" class="chip chip--sm" (click)="uncheckAll()">
+                <app-icon name="refresh" [size]="16" />
+                Untick all
+              </button>
+            }
+          </div>
+        </div>
+        <progress class="progress__bar" [value]="list.checkedCount()" [max]="total()" aria-label="Items ticked">{{ percent() }}%</progress>
+      </section>
+    }
+
+    <form class="add-item no-print" (submit)="addExtra($event, extraInput)">
+      <label class="visually-hidden" for="extra-item">Add your own item</label>
+      <input
+        #extraInput
+        id="extra-item"
+        type="text"
+        placeholder="Add your own item"
+        autocomplete="off"
+        autocapitalize="sentences"
+        enterkeyhint="done"
+        maxlength="80"
+        (input)="draft.set(extraInput.value)"
+      />
+      <button type="submit" class="btn-tonal" [disabled]="!draft().trim()">
+        <app-icon name="plus" [size]="18" [strokeWidth]="2.25" />
+        Add
+      </button>
+    </form>
+
+    @if (!total()) {
+      <app-empty-state
+        icon="cart"
+        title="Your list is empty"
+        message="Add meals to your weekly plan and the ingredients will appear here, grouped by aisle."
+      >
+        <a routerLink="/plan" class="btn-primary">
+          <app-icon name="calendar" [size]="18" />
+          Plan meals
+        </a>
+        <a routerLink="/recipes" class="btn-ghost">Browse recipes</a>
+      </app-empty-state>
+    } @else if (!groups().length) {
+      <div class="all-hidden">
+        <p>Everything's ticked off.</p>
+        <button type="button" class="link-btn" (click)="list.hideChecked.set(false)">Show ticked items</button>
+      </div>
+    } @else {
+      <div class="aisles">
+        @for (g of groups(); track g.aisle) {
+          <section class="aisle" [attr.aria-labelledby]="'aisle-' + $index">
+            <h2 class="aisle__title" [id]="'aisle-' + $index">
+              <span>{{ g.aisle }}</span>
+              <span class="aisle__count">
+                @if (g.left) {
+                  {{ g.left }} left
+                } @else {
+                  <app-icon name="check" [size]="14" [strokeWidth]="2.5" /> Done
+                }
+              </span>
+            </h2>
+            <ul class="aisle__list card-surface" role="list">
+              @for (item of g.visible; track item.key) {
+                <li class="item" [class.is-checked]="list.checked().has(item.key)">
+                  <label class="item__label">
+                    <input
+                      type="checkbox"
+                      class="item__check check-round"
+                      [checked]="list.checked().has(item.key)"
+                      (change)="list.toggle(item.key)"
+                    />
+                    <span class="item__body">
+                      <span class="item__name">{{ item.name }}</span>
+                      @if (item.recipes.length) {
+                        <span class="item__for">{{ item.recipes.join(' · ') }}</span>
+                      } @else if (item.extra) {
+                        <span class="item__for">Added by you</span>
+                      }
+                    </span>
+                    @if (item.quantity) {
+                      <span class="item__qty" [class.item__qty--soft]="item.quantity === 'To taste'">{{ item.quantity }}</span>
+                    }
+                  </label>
+                  @if (item.extra) {
+                    <button type="button" class="icon-btn item__remove no-print" (click)="removeExtra(item)" [attr.aria-label]="'Remove ' + item.name">
+                      <app-icon name="close" [size]="18" />
+                    </button>
+                  }
+                </li>
+              }
+            </ul>
+          </section>
         }
       </div>
-      <span class="count">
-        {{ filteredShoppingList().length }} of {{ shoppingList().length }}
-      </span>
-    </div>
-  }
-
-  @if (!hasItems()) {
-    <app-empty-state message="Add meals to your plan to generate your shopping list." icon="cart" />
-  } @else if (filteredShoppingList().length === 0) {
-    <app-empty-state message="No items match your search." icon="search" />
-  } @else {
-    <div class="table-container">
-      <app-shopping-list-table [items]="filteredShoppingList()" />
-    </div>
-    <div class="generated-at">
-      Generated: {{ generatedDate() }}
-    </div>
+    }
   }
 </div>

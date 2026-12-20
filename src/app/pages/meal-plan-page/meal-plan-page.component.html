@@ -1,105 +1,158 @@
-<div class="meal-plan-page">
-  <div class="page-header">
-    <div class="header-left">
-      <h1 class="page-title">Your Weekly Plan</h1>
-      <p class="page-subtitle">Tap a slot to add a recipe</p>
+<div class="page plan-page">
+  <header class="page-header plan-header">
+    <div>
+      <h1 id="page-title" class="page-title" tabindex="-1">Weekly plan</h1>
+      <p class="page-subtitle">{{ summary() }}</p>
     </div>
-    @if (mealPlanService.totalMeals() > 0) {
-      <button type="button" class="btn-ghost btn-small" (click)="clearAll()">Clear all</button>
-    }
-  </div>
-
-  @if (mealPlanService.totalMeals() > 0) {
-    <div class="search-bar">
-      <div class="search-wrapper">
-        <span class="search-icon" aria-hidden="true">
-          <app-icon name="search" [size]="16" [strokeWidth]="2" />
-        </span>
-        <input
-          type="search"
-          class="search-input"
-          placeholder="Find a planned meal..."
-          [value]="searchQuery()"
-          (input)="onSearch($event)"
-          aria-label="Search planned meals"
-        />
-        @if (searchQuery()) {
-          <button type="button" class="clear-btn" (click)="clearSearch()" aria-label="Clear search">
-            <app-icon name="close" [size]="14" [strokeWidth]="2" />
-          </button>
-        }
-      </div>
-    </div>
-  }
-
-  @if (mealPlanService.totalMeals() === 0) {
-    <app-empty-state message="No meals planned yet — head to Recipes or tap a slot to add one." icon="calendar" />
-  }
-
-  <div class="plan-grid">
-    @for (day of days; track day) {
-      <div class="day-card" [class.day-card--dimmed]="!isDayMatch(day)">
-        <div class="day-header">
-          <span class="day-label">
-            <span class="day-label-full">{{ dayLabels[day] }}</span>
-            <span class="day-label-short">{{ dayShortLabels[day] }}</span>
-          </span>
-          @if (getMealsCountForDay(day) > 0) {
-            <span class="day-count">{{ getMealsCountForDay(day) }}</span>
+    @if (plan.totalMeals()) {
+      <div class="plan-header__actions">
+        <a routerLink="/list" class="btn-primary">
+          <app-icon name="cart" [size]="18" />
+          Shopping list
+          @if (itemCount()) {
+            <span class="count-pill" aria-hidden="true">{{ itemCount() }}</span>
+            <span class="visually-hidden">, {{ itemCount() }} to buy</span>
           }
-        </div>
-        <div class="day-meals">
-          @for (mealType of mealTypes; track mealType) {
-            <div class="meal-type-section">
-              <div class="meal-type-label">
-                <span class="meal-type-icon" aria-hidden="true">
-                  <app-icon [name]="mealIcons[mealType]" [size]="12" [strokeWidth]="1.75" />
-                </span>
-                <span>{{ mealLabels[mealType] }}</span>
-              </div>
-              @if (getMealsForDayMeal(day, mealType).length === 0) {
-                <button type="button" class="slot-add-btn" (click)="openAddDialog(day, mealType)">
-                  <app-icon name="plus" [size]="14" [strokeWidth]="2" />
-                  <span>Add meal</span>
-                </button>
-              }
-              @for (entry of getMealsForDayMeal(day, mealType); track entry.id) {
-                <div class="meal-entry" [class.meal-entry--match]="searchQuery() && isEntryMatch(entry.id)">
-                  <span class="meal-name">{{ getRecipeName(entry.recipeId) }}</span>
-                  <div class="meal-controls">
-                    <input
-                      type="number"
-                      class="servings-input"
-                      [value]="entry.servings"
-                      (change)="onServingsInput(entry.id, $event)"
-                      min="1"
-                      max="50"
-                      aria-label="Servings"
+        </a>
+      </div>
+    }
+  </header>
+
+  @if (!plan.totalMeals()) {
+    <section class="intro card-surface" aria-labelledby="intro-title">
+      <span class="intro__icon"><app-icon name="calendar" [size]="28" /></span>
+      <div>
+        <h2 id="intro-title" class="intro__title">Plan your week</h2>
+        <p class="intro__text">Add recipes to any day below, or browse recipes and tap <strong>+</strong>. Your shopping list builds itself.</p>
+      </div>
+      <a routerLink="/recipes" class="btn-primary intro__cta">
+        Browse recipes
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </section>
+  }
+
+  <nav class="week-strip" aria-label="Jump to day">
+    <ul role="list">
+      @for (d of week(); track d.day) {
+        <li>
+          <a
+            class="week-strip__day"
+            [class.is-today]="d.isToday"
+            [href]="'#day-' + d.day"
+            (click)="scrollToDay(d.day, $event)"
+          >
+            <span class="week-strip__name" aria-hidden="true">{{ d.isToday ? 'Today' : dayShort[d.day] }}</span>
+            <span class="week-strip__count" [class.is-empty]="!d.count" aria-hidden="true">{{ d.count }}</span>
+            <span class="visually-hidden">{{ dayLabels[d.day] }}@if (d.isToday) {, today}, {{ d.count }} meal{{ d.count === 1 ? '' : 's' }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  @if (isLoading() && plan.totalMeals()) {
+    <p class="loading" role="status">Loading your plan…</p>
+  }
+
+  <div class="days">
+    @for (d of week(); track d.day) {
+      <section class="day card-surface" [class.day--today]="d.isToday" [id]="'day-' + d.day" tabindex="-1" [attr.aria-labelledby]="'day-' + d.day + '-title'">
+        <header class="day__head">
+          <h2 class="day__title" [id]="'day-' + d.day + '-title'">
+            {{ dayLabels[d.day] }}
+            @if (d.isToday) {
+              <span class="today-tag">Today</span>
+            }
+          </h2>
+          <span class="day__count">{{ d.count ? d.count + (d.count === 1 ? ' meal' : ' meals') : 'No meals' }}</span>
+        </header>
+
+        @for (slot of d.slots; track slot.meal) {
+          <div class="slot">
+            <h3 class="slot__label">
+              <app-icon [name]="mealIcons[slot.meal]" [size]="16" />
+              {{ mealLabels[slot.meal] }}
+            </h3>
+            <ul class="slot__list" role="list">
+              @for (m of slot.meals; track m.entry.id) {
+                <li class="meal">
+                  <button type="button" class="meal__main" (click)="viewing.set(m.recipe)">
+                    @if (thumbOf(m.recipe); as src) {
+                      <img [src]="src" alt="" width="64" height="48" loading="lazy" decoding="async" />
+                    }
+                    <span class="meal__name">{{ m.recipe.name }}</span>
+                  </button>
+                  <div class="meal__actions">
+                    <app-servings-stepper
+                      size="sm"
+                      [value]="m.entry.servings"
+                      [forName]="m.recipe.name"
+                      (valueChange)="plan.updateServings(m.entry.id, $event)"
                     />
-                    <button type="button" class="remove-btn" (click)="removeMeal(entry.id)" aria-label="Remove meal">
-                      <app-icon name="close" [size]="12" [strokeWidth]="2" />
+                    <button
+                      #removeBtn
+                      type="button"
+                      class="icon-btn meal__remove"
+                      (click)="remove(m, removeBtn)"
+                      [attr.aria-label]="'Remove ' + m.recipe.name + ' from ' + dayLabels[d.day] + ' ' + mealLabels[slot.meal].toLowerCase()"
+                    >
+                      <app-icon name="trash" [size]="18" />
                     </button>
                   </div>
-                </div>
+                </li>
               }
-            </div>
+            </ul>
+          </div>
+        }
+
+        <div class="day__add" role="group" [attr.aria-label]="'Add a meal to ' + dayLabels[d.day]">
+          @for (meal of d.emptySlots; track meal) {
+            <button type="button" class="add-chip" (click)="adding.set({ day: d.day, meal })" [attr.aria-label]="'Add ' + mealLabels[meal].toLowerCase() + ' on ' + dayLabels[d.day]">
+              <app-icon name="plus" [size]="16" [strokeWidth]="2.25" />
+              {{ mealLabels[meal] }}
+            </button>
+          }
+          @if (!d.emptySlots.length) {
+            <button type="button" class="add-chip" (click)="adding.set({ day: d.day, meal: 'snack' })" [attr.aria-label]="'Add another meal on ' + dayLabels[d.day]">
+              <app-icon name="plus" [size]="16" [strokeWidth]="2.25" />
+              Add another
+            </button>
           }
         </div>
-      </div>
+      </section>
     }
   </div>
 
-  @if (mealPlanService.totalMeals() > 0) {
-    <div class="plan-summary">
-      <span><strong>{{ mealPlanService.totalMeals() }}</strong> meals</span>
-      <span class="sep">·</span>
-      <span><strong>{{ mealPlanService.totalServings() }}</strong> servings</span>
-      <span class="sep">·</span>
-      <span><strong>{{ mealPlanService.uniqueRecipes() }}</strong> recipes</span>
+  @if (plan.totalMeals()) {
+    <a routerLink="/list" class="shop-cta card-surface">
+      <span class="shop-cta__icon"><app-icon name="cart" [size]="22" /></span>
+      <span class="shop-cta__text">
+        <strong>Ready to shop?</strong>
+        <span>
+          @if (itemCount()) {
+            {{ itemCount() }} item{{ itemCount() === 1 ? '' : 's' }} to buy, grouped by aisle
+          } @else {
+            Everything's ticked off
+          }
+        </span>
+      </span>
+      <app-icon name="chevron-right" [size]="20" class="shop-cta__chev" />
+    </a>
+
+    <div class="plan-footer">
+      <button type="button" class="btn-danger btn-sm" (click)="clearWeek()">
+        <app-icon name="trash" [size]="16" />
+        Clear the whole week
+      </button>
     </div>
   }
 
-  @if (showDialog()) {
-    <app-add-meal-dialog [initialDay]="dialogDay()" [initialMealType]="dialogMealType()" (close)="closeAddDialog()" />
+  @if (viewing(); as v) {
+    <app-recipe-detail [recipe]="v" (closed)="viewing.set(null)" />
+  }
+
+  @if (adding(); as a) {
+    <app-add-meal-dialog [initialDay]="a.day" [initialMealType]="a.meal" (added)="onAdded($event)" (closed)="adding.set(null)" />
   }
 </div>

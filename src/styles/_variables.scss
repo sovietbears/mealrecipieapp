@@ -1,132 +1,163 @@
+// Design tokens. Every text/background pairing below meets WCAG 2.2 AA
+// (4.5:1 for text, 3:1 for UI boundaries) in both themes.
+
 :root {
-  /* Core palette — soft off-white, paper-like */
+  color-scheme: light;
+
+  /* Surfaces — warm paper */
   --color-bg: #f7f5f0;
   --color-bg-secondary: #efece4;
   --color-surface: #ffffff;
   --color-surface-elevated: #ffffff;
   --color-surface-hover: #f3f0e9;
+  --color-surface-sunken: #f2efe8;
+  --color-backdrop: rgba(24, 22, 18, 0.45);
 
-  /* Primary — muted sage green */
-  --color-primary: #6b8e6e;
-  --color-primary-dark: #4f7253;
-  --color-primary-light: #9bb59e;
-  --color-primary-xlight: #e3ece2;
+  /* Primary — deep sage (6.2:1 with white text) */
+  --color-primary: #3d6b47;
+  --color-primary-hover: #345d3d;
+  --color-primary-strong: #2f5638;
+  --color-primary-soft: #a9c4ad;
+  --color-primary-xlight: #e5eee4;
+  --color-on-primary: #ffffff;
 
-  /* Secondary — warm terracotta */
-  --color-secondary: #b86b4b;
-  --color-secondary-dark: #94553a;
-  --color-secondary-light: #d49379;
-  --color-secondary-xlight: #f1dccf;
+  /* Secondary — terracotta */
+  --color-secondary: #a4502f;
+  --color-secondary-strong: #8f4426;
+  --color-secondary-xlight: #f6e3d8;
+  --color-on-secondary: #ffffff;
+  --toast-bg: #1f231e;
+  --toast-fg: #f4f3ee;
+  --toast-accent: #b9dcbf;
 
-  /* Accent — soft clay */
-  --color-accent: #c89b7b;
-  --color-accent-dark: #a87a5a;
-  --color-accent-xlight: #f0e2d3;
+  /* Accent — clay */
+  --color-accent-strong: #7d5232;
+  --color-accent-xlight: #f3e6d8;
 
-  /* Text — deep slate */
-  --color-text: #21241f;
-  --color-text-secondary: #3f433c;
-  --color-text-muted: #6d716a;
-  --color-text-faint: #9a9e97;
+  /* Text */
+  --color-text: #1f231e;
+  --color-text-secondary: #3a3e37;
+  --color-text-muted: #595e56;
+  --color-text-faint: #6b7067;
 
   /* Borders */
   --color-border: #e3dfd4;
-  --color-border-strong: #c8c3b5;
+  --color-border-strong: #8f9489;
+  --color-separator: rgba(60, 60, 50, 0.12);
 
   /* Semantic */
-  --color-star: #d4a437;
-  --color-error: #b94646;
-  --color-success: #6b8e6e;
+  --color-star: #b7871d;
+  --color-error: #b3261e;
+  --color-error-xlight: #fbe9e7;
+  --color-success: #3d6b47;
+  --color-focus: #1f5fbf;
 
-  /* Category colours */
-  --color-snack: #c89b7b;
-  --color-snack-light: #f0e2d3;
-  --color-general: #6b8e6e;
-  --color-general-light: #e3ece2;
-  --color-refuel: #b86b4b;
-  --color-refuel-light: #f1dccf;
+  /* Category colours (badge background / text) */
+  --cat-general-bg: #e5eee4;
+  --cat-general-fg: #2f5638;
+  --cat-refuel-bg: #f6e3d8;
+  --cat-refuel-fg: #8f4426;
+  --cat-snack-bg: #f3e6d8;
+  --cat-snack-fg: #7d5232;
 
-  /* Shadows — softer, less drop */
-  --shadow-xs: 0 1px 2px rgba(40, 36, 28, 0.04);
-  --shadow-sm: 0 2px 6px rgba(40, 36, 28, 0.05);
-  --shadow-md: 0 4px 14px rgba(40, 36, 28, 0.07);
-  --shadow-lg: 0 8px 28px rgba(40, 36, 28, 0.09);
-  --shadow-xl: 0 20px 56px rgba(40, 36, 28, 0.13);
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(40, 36, 28, 0.06);
+  --shadow-sm: 0 1px 3px rgba(40, 36, 28, 0.06), 0 2px 8px rgba(40, 36, 28, 0.05);
+  --shadow-md: 0 4px 14px rgba(40, 36, 28, 0.09);
+  --shadow-lg: 0 10px 30px rgba(40, 36, 28, 0.12);
+  --shadow-xl: 0 24px 60px rgba(40, 36, 28, 0.2);
 
   /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
-  /* Transitions */
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: 0.12s ease;
-  --transition-base: 0.18s ease;
-  --transition-slow: 0.28s ease;
+  --transition-base: 0.2s ease;
+  --transition-slow: 0.32s var(--ease-out);
 
-  /* Focus ring colour */
-  --color-primary-ring: rgba(107, 142, 110, 0.18);
-  --color-secondary-ring: rgba(184, 107, 75, 0.18);
+  /* Layout */
+  --tap: 44px; /* Apple HIG minimum touch target */
+  --header-h: 56px;
+  --tabbar-h: 56px;
+  --page-max: 1200px;
+  --gutter: 1rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  @media (min-width: 768px) {
+    --header-h: 64px;
+    --tabbar-h: 0px;
+    --gutter: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    --gutter: 2rem;
+  }
 }
 
 /* ── Dark theme ────────────────────────────────────────────── */
 [data-theme='dark'] {
-  /* Core palette */
-  --color-bg: #16181a;
-  --color-bg-secondary: #1d2022;
-  --color-surface: #23272a;
-  --color-surface-elevated: #292d31;
-  --color-surface-hover: #2a2e32;
+  color-scheme: dark;
 
-  /* Primary — sage tuned brighter for dark bg */
-  --color-primary: #8aaa8d;
-  --color-primary-dark: #6f9072;
-  --color-primary-light: #a4bea7;
-  --color-primary-xlight: #243029;
+  --color-bg: #121413;
+  --color-bg-secondary: #191c1a;
+  --color-surface: #1c1f1d;
+  --color-surface-elevated: #242826;
+  --color-surface-hover: #262a28;
+  --color-surface-sunken: #161917;
+  --color-backdrop: rgba(0, 0, 0, 0.6);
 
-  /* Secondary — terracotta tuned for dark bg */
-  --color-secondary: #d08263;
-  --color-secondary-dark: #b56b4d;
-  --color-secondary-light: #df9b81;
-  --color-secondary-xlight: #36241d;
+  --color-primary: #9cc7a3;
+  --color-primary-hover: #b1d4b7;
+  --color-primary-strong: #b9dcbf;
+  --color-primary-soft: #44604a;
+  --color-primary-xlight: #223025;
+  --color-on-primary: #0f2416;
 
-  /* Accent — clay */
-  --color-accent: #c89b7b;
-  --color-accent-dark: #a87a5a;
-  --color-accent-xlight: #2e2419;
+  --color-secondary: #e7a184;
+  --color-secondary-strong: #f0b59c;
+  --color-secondary-xlight: #3a261d;
+  --color-on-secondary: #2b150c;
+  --toast-bg: #ecebe6;
+  --toast-fg: #1c1f1d;
+  --toast-accent: #2f5638;
 
-  /* Text */
-  --color-text: #e8e6df;
-  --color-text-secondary: #c4c2bb;
-  --color-text-muted: #98968f;
-  --color-text-faint: #6e6c66;
+  --color-accent-strong: #dcb898;
+  --color-accent-xlight: #33281e;
 
-  /* Borders */
-  --color-border: #383b3e;
-  --color-border-strong: #4d5054;
+  --color-text: #ecebe6;
+  --color-text-secondary: #d3d2cc;
+  --color-text-muted: #a9ada5;
+  --color-text-faint: #8f948c;
 
-  /* Semantic */
-  --color-star: #d4a437;
-  --color-error: #d76a6a;
-  --color-success: #8aaa8d;
+  --color-border: #303431;
+  --color-border-strong: #6a6f68;
+  --color-separator: rgba(255, 255, 255, 0.09);
 
-  /* Category colours */
-  --color-snack: #c89b7b;
-  --color-snack-light: #2e2419;
-  --color-general: #8aaa8d;
-  --color-general-light: #243029;
-  --color-refuel: #d08263;
-  --color-refuel-light: #36241d;
+  --color-star: #e2b44b;
+  --color-error: #f2a19a;
+  --color-error-xlight: #3b1f1d;
+  --color-success: #9cc7a3;
+  --color-focus: #8ab4ff;
 
-  /* Shadows — use darker, subtler shadows for dark bg */
-  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.22);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.26);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.30);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.36);
-  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.42);
+  --cat-general-bg: #223025;
+  --cat-general-fg: #b9dcbf;
+  --cat-refuel-bg: #3a261d;
+  --cat-refuel-fg: #f0b59c;
+  --cat-snack-bg: #33281e;
+  --cat-snack-fg: #e6c7a8;
 
-  /* Focus ring colour */
-  --color-primary-ring: rgba(138, 170, 141, 0.24);
-  --color-secondary-ring: rgba(208, 130, 99, 0.24);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 32px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.55);
 }

@@ -1,6 +1,6 @@
 @use 'variables';
 @use 'typography';
-@use 'mixins';
+@use 'mixins' as *;
 @use 'utilities';
 
 *,
@@ -12,10 +12,19 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: calc(var(--header-h) + var(--safe-top) + 0.75rem);
+  scroll-padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 1rem);
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
+  min-height: 100dvh;
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: var(--leading-normal);
@@ -24,6 +33,12 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+
+/* While a modal sheet is open, keep the page behind it still. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 h1,
@@ -31,30 +46,68 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.2;
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
   color: var(--color-primary);
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  text-underline-offset: 0.15em;
 }
 
-button {
-  font-family: inherit;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a,
+label,
+input,
+select,
+summary {
+  touch-action: manipulation;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
 img {
-  max-width: 100%;
   height: auto;
 }
 
-table {
-  border-collapse: collapse;
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+/* One clear, high-contrast focus indicator for keyboard users everywhere. */
+:focus-visible {
+  @include focus-ring;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--color-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,5 +118,28 @@ table {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .chip[aria-pressed='true'],
+  .btn-primary {
+    border: 2px solid ButtonText;
+  }
+}
+
+@media print {
+  :root {
+    --tabbar-h: 0px;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .no-print,
+  .skip-link {
+    display: none !important;
   }
 }

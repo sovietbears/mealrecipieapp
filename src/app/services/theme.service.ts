@@ -1,69 +1,58 @@
-import { Injectable, Inject, PLATFORM_ID, signal } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 export type Theme = 'light' | 'dark';
 const THEME_KEY = 'mealplanner-theme';
+const THEME_COLORS: Record<Theme, string> = { light: '#f7f5f0', dark: '#121413' };
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  readonly theme = signal<Theme>(this.initialTheme());
-  private readonly isBrowser: boolean;
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  readonly theme = signal<Theme>('light');
 
-  constructor(@Inject(PLATFORM_ID) platformId: object) {
-    this.isBrowser = isPlatformBrowser(platformId);
+  constructor() {
+    if (!this.isBrowser) return;
 
-    if (this.isBrowser) {
-      // If the inline script already set data-theme, sync the signal to it.
-      // Otherwise compute and apply now.
-      const preApplied = document.documentElement.getAttribute('data-theme') as Theme | null;
-      if (preApplied === 'dark' || preApplied === 'light') {
-        this.theme.set(preApplied);
-      } else {
-        this.applyTheme(this.theme());
-      }
+    // index.html applies the theme before first paint; adopt whatever it chose.
+    const applied = document.documentElement.getAttribute('data-theme');
+    this.apply(applied === 'dark' || applied === 'light' ? applied : this.systemTheme());
 
-      // Listen for OS preference changes
-      window
-        .matchMedia('(prefers-color-scheme: dark)')
-        .addEventListener('change', (e) => {
-          // Only auto-switch if the user hasn't manually set a preference
-          if (!localStorage.getItem(THEME_KEY)) {
-            this.theme.set(e.matches ? 'dark' : 'light');
-          }
-        });
-    }
-  }
-
-  /**
-   * Resolve initial theme: stored preference > OS preference > light
-   */
-  private initialTheme(): Theme {
-    if (!this.isBrowser) return 'light';
-
-    const stored = localStorage.getItem(THEME_KEY) as Theme | null;
-    if (stored === 'light' || stored === 'dark') return stored;
-
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
+    // Follow the OS setting until the user picks a theme themselves.
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!this.storedTheme()) this.apply(e.matches ? 'dark' : 'light');
+    });
   }
 
   toggle(): void {
-    const next = this.theme() === 'light' ? 'dark' : 'light';
-    this.theme.set(next);
-    this.persist(next);
-    this.applyTheme(next);
+    const next: Theme = this.theme() === 'light' ? 'dark' : 'light';
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* private mode: theme still changes for this visit */
+    }
+    this.apply(next);
   }
 
-  private persist(theme: Theme): void {
-    if (this.isBrowser) {
-      localStorage.setItem(THEME_KEY, theme);
+  private apply(theme: Theme): void {
+    this.theme.set(theme);
+    const root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    // Keep the iOS status bar / Safari toolbar tint in step with the theme.
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+      m.setAttribute('content', THEME_COLORS[theme]);
+    });
+  }
+
+  private storedTheme(): Theme | null {
+    try {
+      const v = localStorage.getItem(THEME_KEY);
+      return v === 'light' || v === 'dark' ? v : null;
+    } catch {
+      return null;
     }
   }
 
-  private applyTheme(theme: Theme): void {
-    if (this.isBrowser) {
-      document.documentElement.setAttribute('data-theme', theme);
-    }
+  private systemTheme(): Theme {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 }

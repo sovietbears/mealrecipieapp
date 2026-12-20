@@ -1,100 +1,130 @@
-<div class="dialog-overlay" (click)="onCancel()"></div>
-
-<div class="dialog-content" role="dialog" aria-labelledby="add-meal-title">
-  <div class="dialog-head">
-    <h2 class="dialog-title" id="add-meal-title">Add to your week</h2>
-    <button type="button" class="dialog-close" (click)="onCancel()" aria-label="Close">
-      <app-icon name="close" [size]="18" [strokeWidth]="2" />
+<dialog
+  appModal
+  class="sheet add-sheet"
+  [class.add-sheet--picking]="!recipe()"
+  [attr.aria-labelledby]="uid + '-title'"
+  (closed)="closed.emit()"
+>
+  <span class="sheet__grabber" aria-hidden="true"></span>
+  <div class="sheet__head">
+    <h2 [id]="uid + '-title'">{{ recipe() ? 'Add to plan' : 'Choose a recipe' }}</h2>
+    <button type="button" class="icon-btn" (click)="modal().close()" aria-label="Cancel">
+      <app-icon name="close" [size]="20" [strokeWidth]="2.25" />
     </button>
   </div>
 
-  @if (recipeLocked() && selectedRecipe(); as r) {
-    <div class="selected-recipe">
-      <span class="form-label">Recipe</span>
-      <div class="selected-recipe-card">
-        <span class="selected-recipe-card__name">{{ r.name }}</span>
-        <span class="selected-recipe-card__category">{{ r.category }}</span>
+  @if (recipe(); as r) {
+    <form class="sheet__body form" [id]="uid + '-form'" (submit)="submit($event)">
+      <div class="picked" #picked tabindex="-1" [attr.aria-label]="r.name + ' selected'">
+        @if (thumbOf(r); as src) {
+          <img [src]="src" alt="" width="64" height="48" />
+        }
+        <div class="picked__text">
+          <p class="picked__name">{{ r.name }}</p>
+          <p class="picked__meta">
+            {{ categoryLabels[r.category] }}@if (timeOf(r); as t) { · {{ t }}}
+          </p>
+        </div>
+        @if (canChangeRecipe()) {
+          <button type="button" class="btn-ghost btn-sm" (click)="changeRecipe()" [attr.aria-label]="'Change recipe, ' + r.name + ' selected'">Change</button>
+        }
       </div>
+
+      <fieldset class="field">
+        <legend class="field__label">Day</legend>
+        <div class="days">
+          @for (d of days; track d) {
+            <label class="day">
+              <input type="radio" class="visually-hidden" [name]="uid + '-day'" [value]="d" [checked]="day() === d" (change)="day.set(d)" />
+              <span class="chip day__chip">
+                <span aria-hidden="true">{{ dayShort[d] }}</span>
+                <span class="visually-hidden">{{ dayLabels[d] }}@if (d === today) {, today}</span>
+                @if (d === today) {
+                  <span class="day__today" aria-hidden="true">Today</span>
+                }
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field__label">Meal</legend>
+        <div class="meals">
+          @for (m of mealTypes; track m) {
+            <label class="meal">
+              <input type="radio" class="visually-hidden" [name]="uid + '-meal'" [value]="m" [checked]="meal() === m" (change)="meal.set(m)" />
+              <span class="chip meal__chip">
+                <app-icon [name]="mealIcons[m]" [size]="20" />
+                {{ mealLabels[m] }}
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <div class="field field--row">
+        <span class="field__label" [id]="uid + '-servings'">Servings</span>
+        <app-servings-stepper [value]="servings()" (valueChange)="servings.set($event)" />
+      </div>
+
+      @if (alreadyThere().length) {
+        <p class="heads-up">
+          <app-icon name="info" [size]="18" />
+          <span>{{ slotLabel() }} already has {{ alreadyThere().join(', ') }}. This will be added alongside it.</span>
+        </p>
+      }
+    </form>
+
+    <div class="sheet__foot">
+      <button type="submit" class="btn-primary btn-block" [attr.form]="uid + '-form'">
+        <app-icon name="plus" [size]="18" [strokeWidth]="2.25" />
+        Add to {{ slotLabel() }}
+      </button>
     </div>
   } @else {
-    <div class="form-section">
-      <label class="form-label" for="add-meal-search">Recipe</label>
-      <div class="search-wrapper">
-        <span class="search-icon" aria-hidden="true">
-          <app-icon name="search" [size]="15" [strokeWidth]="2" />
-        </span>
+    <div class="picker-search">
+      <label class="search-field">
+        <span class="visually-hidden">Search recipes</span>
+        <app-icon name="search" [size]="18" class="search-field__icon" />
         <input
-          id="add-meal-search"
+          #search
           type="search"
-          class="search-input"
-          placeholder="Search recipes..."
-          [value]="searchQuery()"
+          placeholder="Search recipes or ingredients"
+          autocomplete="off"
+          enterkeyhint="search"
+          [value]="query()"
           (input)="onSearch($event)"
+          [attr.aria-controls]="uid + '-list'"
         />
-        @if (searchQuery()) {
-          <button type="button" class="clear-btn" (click)="clearSearch()" aria-label="Clear search">
-            <app-icon name="close" [size]="13" [strokeWidth]="2" />
-          </button>
-        }
-      </div>
+      </label>
+      @if (initialDay() && initialMealType()) {
+        <p class="picker-for">For {{ slotLabel() }}</p>
+      }
+    </div>
 
-      <div class="recipe-grid">
-        @for (recipe of filteredRecipes(); track recipe.id) {
-          <button
-            type="button"
-            class="recipe-option"
-            [class.recipe-option--selected]="selectedRecipeId() === recipe.id"
-            (click)="onSelectRecipe(recipe)"
-          >
-            <span class="recipe-option__name">{{ recipe.name }}</span>
-            <span class="recipe-option__category">{{ recipe.category }}</span>
-          </button>
-        }
-        @if (filteredRecipes().length === 0) {
-          <p class="recipe-empty">No recipes match "{{ searchQuery() }}"</p>
-        }
-      </div>
+    <div class="sheet__body picker">
+      <p class="visually-hidden" aria-live="polite">{{ matches().length }} recipes</p>
+      @if (matches().length) {
+        <ul class="picker__list" role="list" [id]="uid + '-list'">
+          @for (r of matches(); track r.id) {
+            <li>
+              <button type="button" class="pick" (click)="choose(r)">
+                @if (thumbOf(r); as src) {
+                  <img [src]="src" alt="" width="64" height="48" loading="lazy" decoding="async" />
+                }
+                <span class="pick__text">
+                  <span class="pick__name">{{ r.name }}</span>
+                  <span class="pick__meta">{{ categoryLabels[r.category] }}@if (timeOf(r); as t) { · {{ t }}}</span>
+                </span>
+                <app-icon name="chevron-right" [size]="18" class="pick__chev" />
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="picker__empty">No recipes match “{{ query() }}”.</p>
+      }
     </div>
   }
-
-  @if (selectedRecipeId() != null) {
-    <div class="form-row">
-      <div class="form-field">
-        <label class="form-label" for="add-meal-day">Day</label>
-        <select id="add-meal-day" [value]="selectedDay()" (change)="selectedDay.set($any($event.target).value)">
-          @for (day of days; track day) {
-            <option [value]="day">{{ dayLabels[day] }}</option>
-          }
-        </select>
-      </div>
-
-      <div class="form-field">
-        <label class="form-label" for="add-meal-mealtype">Meal</label>
-        <select id="add-meal-mealtype" [value]="selectedMealType()" (change)="selectedMealType.set($any($event.target).value)">
-          @for (type of mealTypes; track type) {
-            <option [value]="type">{{ mealLabels[type] }}</option>
-          }
-        </select>
-      </div>
-
-      <div class="form-field">
-        <label class="form-label" for="add-meal-servings">Servings</label>
-        <input
-          id="add-meal-servings"
-          type="number"
-          [value]="servings()"
-          (change)="onServingsInput($event)"
-          min="1"
-          max="50"
-        />
-      </div>
-    </div>
-  }
-
-  <div class="dialog-actions">
-    <button type="button" class="btn-ghost" (click)="onCancel()">Cancel</button>
-    <button type="button" class="btn-primary" (click)="onAdd()" [disabled]="selectedRecipeId() == null">
-      Add to plan
-    </button>
-  </div>
-</div>
+</dialog>

@@ -1,61 +1,50 @@
-.ingredient-list {
-  list-style: none;
-  padding: 0;
+@use '../../../styles/mixins' as *;
+
+.ingredients {
+  border-top: 1px solid var(--color-separator);
 }
 
-.ingredient-item {
-  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
-
-  &:last-child {
-    border-bottom: none;
-  }
+li {
+  border-bottom: 1px solid var(--color-separator);
 }
 
-.ingredient-label {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
+.ingredient {
+  display: grid;
+  grid-template-columns: auto minmax(4.5rem, auto) 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-height: var(--tap);
+  padding: 0.625rem 0.25rem;
   cursor: pointer;
-  padding: 0.5rem 0.375rem;
-  border-radius: var(--radius-sm);
-  transition: background var(--transition-fast);
+  -webkit-user-select: none;
   user-select: none;
 
-  &:hover {
-    background: var(--color-bg-secondary);
+  @include hover {
+    background: var(--color-surface-hover);
+  }
+
+  &.is-checked {
+    .ingredient__qty,
+    .ingredient__name {
+      color: var(--color-text-faint);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
   }
 }
 
-.ingredient-check {
-  accent-color: var(--color-primary);
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
+.ingredient__check {
+  align-self: center;
 }
 
-.ingredient-amount {
+.ingredient__qty {
   font-weight: 700;
-  min-width: 2.75rem;
   font-variant-numeric: tabular-nums;
-  color: var(--color-text-secondary);
-}
-
-.ingredient-unit {
-  color: var(--color-text-muted);
-  font-size: var(--text-small);
-  min-width: 2.5rem;
-}
-
-.ingredient-name {
-  flex: 1;
-  font-size: var(--text-small);
   color: var(--color-text);
+  white-space: nowrap;
 }
 
-.ingredient-label:has(.ingredient-check:checked) {
-  opacity: 0.45;
-
-  .ingredient-name {
-    text-decoration: line-through;
-  }
+.ingredient__name {
+  color: var(--color-text-secondary);
+  line-height: var(--leading-snug);
 }

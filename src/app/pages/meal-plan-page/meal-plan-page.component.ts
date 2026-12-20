@@ -1,135 +1,139 @@
-import { Title } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { MealPlanService } from '../../services/meal-plan.service';
+import { RecipeService, thumbOf } from '../../services/recipe.service';
+import { ShoppingListService } from '../../services/shopping-list.service';
+import { ToastService } from '../../services/toast.service';
 import {
-  Component,
-  inject,
-  signal,
-  computed,
-} from '@angular/core';
-import {
-  MEAL_TYPES,
+  DAYS,
   DAY_LABELS,
   DAY_SHORT_LABELS,
-  DAYS,
-  MEAL_LABELS,
-  MEAL_ICONS,
   DayOfWeek,
+  MEAL_ICONS,
+  MEAL_LABELS,
+  MEAL_TYPES,
+  MealPlanEntry,
   MealType,
+  todayKey,
 } from '../../models/meal-plan.model';
-import { MealPlanService } from '../../services/meal-plan.service';
-import { RecipeService } from '../../services/recipe.service';
-import { AddMealDialogComponent } from '../../components/add-meal-dialog/add-meal-dialog.component';
-import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
+import { Recipe } from '../../models/recipe.model';
 import { IconComponent } from '../../components/icon/icon.component';
+import { ServingsStepperComponent } from '../../components/servings-stepper/servings-stepper.component';
+import { AddMealDialogComponent } from '../../components/add-meal-dialog/add-meal-dialog.component';
+import { RecipeDetailComponent } from '../../components/recipe-detail/recipe-detail.component';
+
+interface PlannedMeal {
+  entry: MealPlanEntry;
+  recipe: Recipe;
+}
+
+interface DayView {
+  day: DayOfWeek;
+  isToday: boolean;
+  count: number;
+  slots: { meal: MealType; meals: PlannedMeal[] }[];
+  emptySlots: MealType[];
+}
 
 @Component({
   selector: 'app-meal-plan-page',
-  standalone: true,
-  imports: [AddMealDialogComponent, EmptyStateComponent, IconComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, IconComponent, ServingsStepperComponent, AddMealDialogComponent, RecipeDetailComponent],
   templateUrl: './meal-plan-page.component.html',
   styleUrl: './meal-plan-page.component.scss',
 })
 export class MealPlanPageComponent {
-  mealPlanService = inject(MealPlanService);
-  recipeService = inject(RecipeService);
+  protected plan = inject(MealPlanService);
+  private recipeService = inject(RecipeService);
+  private shopping = inject(ShoppingListService);
+  private toast = inject(ToastService);
 
-  constructor(title: Title) {
-    title.setTitle('Weekly Plan — MealPlanner');
-  }
+  protected readonly dayLabels = DAY_LABELS;
+  protected readonly dayShort = DAY_SHORT_LABELS;
+  protected readonly mealLabels = MEAL_LABELS;
+  protected readonly mealIcons = MEAL_ICONS;
+  protected readonly thumbOf = thumbOf;
+  protected readonly today = todayKey();
 
-  days = DAYS;
-  dayLabels = DAY_LABELS;
-  dayShortLabels = DAY_SHORT_LABELS;
-  mealTypes = MEAL_TYPES;
-  mealLabels = MEAL_LABELS;
-  mealIcons = MEAL_ICONS;
+  protected isLoading = computed(() => this.recipeService.recipes.isLoading());
+  /** Items still to buy (matches the Shopping tab badge). */
+  protected itemCount = computed(() => this.shopping.remaining());
 
-  showDialog = signal(false);
-  dialogDay = signal<DayOfWeek>('mon');
-  dialogMealType = signal<MealType>('dinner');
-
-  searchQuery = signal('');
-
-  recipes = computed(() => this.recipeService.recipes.value() ?? []);
-
-  matchingEntryIds = computed(() => {
-    const q = this.searchQuery().trim().toLowerCase();
-    if (!q) return null;
-    const recipeMap = new Map(this.recipes().map((r) => [r.id, r.name.toLowerCase()]));
-    const ids = new Set<string>();
-    for (const entry of this.mealPlanService.mealPlan()) {
-      const name = recipeMap.get(entry.recipeId);
-      if (name && name.includes(q)) ids.add(entry.id);
-    }
-    return ids;
+  /** Days starting from today, so "what's for dinner tonight" is always first. */
+  private orderedDays = computed(() => {
+    const i = DAYS.indexOf(this.today);
+    return [...DAYS.slice(i), ...DAYS.slice(0, i)];
   });
 
-  isEntryMatch(entryId: string): boolean {
-    const ids = this.matchingEntryIds();
-    return ids ? ids.has(entryId) : true;
+  protected week = computed<DayView[]>(() => {
+    const byId = this.recipeService.byId();
+    const counts = this.plan.countByDay();
+    this.plan.slots();
+    return this.orderedDays().map((day) => {
+      const slots = MEAL_TYPES.map((meal) => ({
+        meal,
+        meals: this.plan
+          .getEntriesForDayMeal(day, meal)
+          .map((entry) => ({ entry, recipe: byId.get(entry.recipeId) }))
+          .filter((m): m is PlannedMeal => !!m.recipe),
+      }));
+      return {
+        day,
+        isToday: day === this.today,
+        count: counts.get(day) ?? 0,
+        slots: slots.filter((s) => s.meals.length),
+        emptySlots: slots.filter((s) => !s.meals.length).map((s) => s.meal),
+      };
+    });
+  });
+
+  protected summary = computed(() => {
+    const meals = this.plan.totalMeals();
+    if (!meals) return 'Nothing planned yet';
+    const recipes = this.plan.uniqueRecipes();
+    return `${meals} meal${meals === 1 ? '' : 's'} · ${recipes} recipe${recipes === 1 ? '' : 's'}`;
+  });
+
+  protected adding = signal<{ day: DayOfWeek; meal: MealType } | null>(null);
+  /** Recipe opened from the plan, shown in a sheet without leaving the page. */
+  protected viewing = signal<Recipe | null>(null);
+
+  scrollToDay(day: DayOfWeek, event: Event): void {
+    event.preventDefault();
+    const el = document.getElementById(`day-${day}`);
+    if (!el) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    el.focus({ preventScroll: true });
   }
 
-  isDayMatch(day: string): boolean {
-    const ids = this.matchingEntryIds();
-    if (!ids) return true;
-    for (const mt of this.mealTypes) {
-      for (const e of this.mealPlanService.getEntriesForDayMeal(day as DayOfWeek, mt)) {
-        if (ids.has(e.id)) return true;
-      }
-    }
-    return false;
+  onAdded(entry: MealPlanEntry): void {
+    const name = this.recipeService.byId().get(entry.recipeId)?.name ?? 'Recipe';
+    this.toast.show(`Added ${name} to ${DAY_LABELS[entry.day]} ${MEAL_LABELS[entry.mealType].toLowerCase()}`, {
+      actionLabel: 'Undo',
+      action: () => this.plan.removeMeal(entry.id),
+    });
   }
 
-  onSearch(event: Event): void {
-    this.searchQuery.set((event.target as HTMLInputElement).value);
+  remove(meal: PlannedMeal, trigger: HTMLElement): void {
+    const removed = this.plan.removeMeal(meal.entry.id);
+    if (!removed) return;
+    // The button goes away with the meal, so keep keyboard focus nearby.
+    const card = trigger.closest<HTMLElement>('.day');
+    requestAnimationFrame(() => card?.focus({ preventScroll: true }));
+    this.toast.show(`Removed ${meal.recipe.name}`, {
+      actionLabel: 'Undo',
+      action: () => this.plan.restoreMeal(removed.entry, removed.index),
+    });
   }
 
-  clearSearch(): void {
-    this.searchQuery.set('');
-  }
-
-  getMealsCountForDay(day: string): number {
-    return this.mealTypes.reduce(
-      (sum, mt) => sum + this.mealPlanService.getEntriesForDayMeal(day as DayOfWeek, mt as MealType).length,
-      0
-    );
-  }
-
-  getMealsForDayMeal(day: string, mealType: string) {
-    return this.mealPlanService.getEntriesForDayMeal(
-      day as DayOfWeek,
-      mealType as MealType
-    );
-  }
-
-  getRecipeName(recipeId: number): string {
-    const recipe = this.recipes().find((r) => r.id === recipeId);
-    return recipe?.name ?? 'Recipe #' + recipeId;
-  }
-
-  openAddDialog(day?: string, mealType?: string): void {
-    if (day) this.dialogDay.set(day as DayOfWeek);
-    if (mealType) this.dialogMealType.set(mealType as MealType);
-    this.showDialog.set(true);
-  }
-
-  closeAddDialog(): void {
-    this.showDialog.set(false);
-  }
-
-  removeMeal(entryId: string): void {
-    this.mealPlanService.removeMeal(entryId);
-  }
-
-  onServingsInput(id: string, event: Event): void {
-    const val = parseFloat((event.target as HTMLInputElement).value);
-    if (!isNaN(val) && val >= 1) {
-      this.mealPlanService.updateServings(id, val);
-    }
-  }
-
-  clearAll(): void {
-    if (confirm('Clear your entire meal plan?')) {
-      this.mealPlanService.clearPlan();
-    }
+  clearWeek(): void {
+    const old = this.plan.clearPlan();
+    if (!old.length) return;
+    this.toast.show(`Cleared ${old.length} meal${old.length === 1 ? '' : 's'}`, {
+      actionLabel: 'Undo',
+      action: () => this.plan.setPlan(old),
+    });
+    requestAnimationFrame(() => document.getElementById('page-title')?.focus());
   }
 }

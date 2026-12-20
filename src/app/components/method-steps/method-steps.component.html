@@ -1,8 +1,17 @@
-<ol class="method-list">
+<ol class="steps" role="list">
   @for (step of steps(); track step.step) {
-    <li class="method-step">
-      <span class="step-number">{{ step.step }}</span>
-      <p class="step-instruction">{{ step.instruction }}</p>
+    <li class="step" [class.is-done]="done().has(step.step)">
+      <label class="step__label">
+        <input type="checkbox" class="step__check" [checked]="done().has(step.step)" (change)="toggle(step.step)" />
+        <span class="step__num" aria-hidden="true">
+          @if (done().has(step.step)) {
+            <app-icon name="check" [size]="16" [strokeWidth]="2.75" />
+          } @else {
+            {{ step.step }}
+          }
+        </span>
+        <span class="step__text"><span class="visually-hidden">Step {{ step.step }}: </span>{{ step.instruction }}</span>
+      </label>
     </li>
   }
 </ol>

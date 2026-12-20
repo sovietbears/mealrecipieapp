@@ -1,135 +1,138 @@
 import {
+  ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  afterNextRender,
+  computed,
   inject,
+  input,
+  linkedSignal,
   output,
   signal,
-  computed,
-  input,
-  effect,
-  HostListener,
-  OnInit,
-  OnDestroy,
+  viewChild,
 } from '@angular/core';
-import { RecipeService } from '../../services/recipe.service';
+import { RecipeService, cookTimeLabel, thumbOf } from '../../services/recipe.service';
 import { MealPlanService } from '../../services/meal-plan.service';
-import { DayOfWeek, MealType, DAYS, DAY_LABELS, MEAL_TYPES, MEAL_LABELS } from '../../models/meal-plan.model';
-import { Recipe } from '../../models/recipe.model';
+import {
+  DAYS,
+  DAY_LABELS,
+  DAY_SHORT_LABELS,
+  DayOfWeek,
+  MEAL_ICONS,
+  MEAL_LABELS,
+  MEAL_TYPES,
+  MealPlanEntry,
+  MealType,
+  todayKey,
+} from '../../models/meal-plan.model';
+import { CATEGORY_LABELS, Recipe } from '../../models/recipe.model';
+import { ModalDirective } from '../../directives/modal.directive';
 import { IconComponent } from '../icon/icon.component';
+import { ServingsStepperComponent } from '../servings-stepper/servings-stepper.component';
 
+let nextId = 0;
+
+/**
+ * "Add to plan" sheet. Given a recipe it asks only when and for how many;
+ * without one (from an empty plan slot) it first lets you pick a recipe.
+ */
 @Component({
   selector: 'app-add-meal-dialog',
-  standalone: true,
-  imports: [IconComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ModalDirective, IconComponent, ServingsStepperComponent],
   templateUrl: './add-meal-dialog.component.html',
   styleUrl: './add-meal-dialog.component.scss',
 })
-export class AddMealDialogComponent implements OnInit, OnDestroy {
-  close = output<void>();
-  added = output<void>();
-  initialDay = input<DayOfWeek>('mon');
-  initialMealType = input<MealType>('dinner');
-  initialRecipeId = input<number | null>(null);
+export class AddMealDialogComponent {
+  recipeId = input<number | null>(null);
+  initialDay = input<DayOfWeek | null>(null);
+  initialMealType = input<MealType | null>(null);
+  initialServings = input<number | null>(null);
+
+  added = output<MealPlanEntry>();
+  closed = output<void>();
 
   private recipeService = inject(RecipeService);
-  private mealPlanService = inject(MealPlanService);
+  private mealPlan = inject(MealPlanService);
+  protected modal = viewChild.required(ModalDirective);
+  private picked = viewChild<ElementRef<HTMLElement>>('picked');
+  private search = viewChild<ElementRef<HTMLInputElement>>('search');
 
-  selectedRecipeId = signal<number | null>(null);
-  selectedDay = signal<DayOfWeek>('mon');
-  selectedMealType = signal<MealType>('dinner');
-  servings = signal(4);
-  searchQuery = signal('');
+  protected readonly uid = `add-${nextId++}`;
+  protected readonly days = DAYS;
+  protected readonly dayLabels = DAY_LABELS;
+  protected readonly dayShort = DAY_SHORT_LABELS;
+  protected readonly mealTypes = MEAL_TYPES;
+  protected readonly mealLabels = MEAL_LABELS;
+  protected readonly mealIcons = MEAL_ICONS;
+  protected readonly today = todayKey();
+  protected readonly thumbOf = thumbOf;
+  protected readonly timeOf = cookTimeLabel;
+  protected readonly categoryLabels = CATEGORY_LABELS;
 
-  days = DAYS;
-  dayLabels = DAY_LABELS;
-  mealTypes = MEAL_TYPES;
-  mealLabels = MEAL_LABELS;
+  protected recipes = computed(() => this.recipeService.recipes.value() ?? []);
+  protected selectedId = linkedSignal(() => this.recipeId());
+  protected recipe = computed(() => {
+    const id = this.selectedId();
+    return id == null ? undefined : this.recipeService.byId().get(id);
+  });
+  /** Whether the recipe can be changed here (only when opened without one). */
+  protected canChangeRecipe = computed(() => this.recipeId() == null);
 
-  recipes = computed(() => this.recipeService.recipes.value() ?? []);
+  protected day = linkedSignal<DayOfWeek>(() => this.initialDay() ?? this.today);
+  protected meal = linkedSignal<MealType>(() => this.initialMealType() ?? this.recipe()?.suggestedMeal ?? 'dinner');
+  protected servings = linkedSignal<number>(() => this.initialServings() ?? this.recipe()?.servings ?? 4);
 
-  filteredRecipes = computed(() => {
-    const q = this.searchQuery().trim().toLowerCase();
-    const all = this.recipes();
-    if (!q) return all;
-    return all.filter(
-      (r) => r.name.toLowerCase().includes(q) || r.category.toLowerCase().includes(q)
-    );
+  protected query = signal('');
+  protected matches = computed(() => {
+    const terms = this.query().toLowerCase().trim().split(/\s+/).filter(Boolean);
+    if (!terms.length) return this.recipes();
+    return this.recipes().filter((r) => {
+      const text = `${r.name} ${CATEGORY_LABELS[r.category]} ${r.ingredients.map((i) => i.item).join(' ')}`.toLowerCase();
+      return terms.every((t) => text.includes(t));
+    });
   });
 
-  selectedRecipe = computed(() => {
-    const id = this.selectedRecipeId();
-    if (id == null) return null;
-    return this.recipes().find((r) => r.id === id) ?? null;
-  });
-
-  recipeLocked = computed(() => this.initialRecipeId() != null);
+  protected slotLabel = computed(() => `${DAY_LABELS[this.day()]} ${MEAL_LABELS[this.meal()].toLowerCase()}`);
+  /** Other recipes already in the chosen slot, so doubling up is a choice. */
+  protected alreadyThere = computed(() =>
+    this.mealPlan
+      .getEntriesForDayMeal(this.day(), this.meal())
+      .map((e) => this.recipeService.byId().get(e.recipeId)?.name)
+      .filter((n): n is string => !!n)
+  );
 
   constructor() {
-    effect(() => this.selectedDay.set(this.initialDay()));
-    effect(() => this.selectedMealType.set(this.initialMealType()));
-    effect(() => {
-      const id = this.initialRecipeId();
-      if (id != null) {
-        const recipe = this.recipes().find((r) => r.id === id);
-        this.selectedRecipeId.set(id);
-        if (recipe) this.servings.set(recipe.servings);
-      }
+    afterNextRender(() => {
+      // Without a recipe, start in the search box (but don't pop the iPhone
+      // keyboard over the list – only focus on devices with a real keyboard).
+      if (!this.recipe() && window.matchMedia('(pointer: fine)').matches) this.search()?.nativeElement.focus();
     });
   }
 
-  ngOnInit(): void {
-    document.body.style.overflow = 'hidden';
+  choose(recipe: Recipe): void {
+    this.selectedId.set(recipe.id);
+    // The meal and servings follow the recipe unless the slot was given.
+    this.servings.set(recipe.servings);
+    if (!this.initialMealType()) this.meal.set(recipe.suggestedMeal ?? 'dinner');
+    requestAnimationFrame(() => this.picked()?.nativeElement.focus());
   }
 
-  ngOnDestroy(): void {
-    document.body.style.overflow = '';
-  }
-
-  @HostListener('document:keydown.escape', ['$event'])
-  onEscape(event: Event): void {
-    event.preventDefault();
-    this.close.emit();
+  changeRecipe(): void {
+    this.selectedId.set(null);
+    requestAnimationFrame(() => this.search()?.nativeElement.focus());
   }
 
   onSearch(event: Event): void {
-    this.searchQuery.set((event.target as HTMLInputElement).value);
+    this.query.set((event.target as HTMLInputElement).value);
   }
 
-  clearSearch(): void {
-    this.searchQuery.set('');
-  }
-
-  onSelectRecipe(recipe: Recipe): void {
-    this.selectedRecipeId.set(recipe.id);
-    this.servings.set(recipe.servings);
-  }
-
-  onServingsInput(event: Event): void {
-    const val = parseFloat((event.target as HTMLInputElement).value);
-    if (!isNaN(val) && val >= 1) {
-      this.servings.set(val);
-    }
-  }
-
-  onAdd(): void {
-    const recipeId = this.selectedRecipeId();
-    const day = this.selectedDay();
-    const mealType = this.selectedMealType();
-    const servingsVal = this.servings();
-
-    if (recipeId == null) return;
-
-    this.mealPlanService.addMeal({
-      recipeId,
-      day,
-      mealType,
-      servings: servingsVal,
-    });
-
-    this.added.emit();
-    this.close.emit();
-  }
-
-  onCancel(): void {
-    this.close.emit();
+  submit(event: Event): void {
+    event.preventDefault();
+    const r = this.recipe();
+    if (!r) return;
+    const entry = this.mealPlan.addMeal({ recipeId: r.id, day: this.day(), mealType: this.meal(), servings: this.servings() });
+    this.added.emit(entry);
+    this.modal().close();
   }
 }
