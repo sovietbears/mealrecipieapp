@@ -46,7 +46,8 @@
           "instruction": "Spoon the mix into the lined tin and press down. Bake for 15-20 minutes, or until golden around the edges. Remove from the oven and leave to cool in the tin. Slice up and enjoy!"
         }
       ],
-      "image": "/images/simple-flapjack.jpg"
+      "image": "/images/simple-flapjack.webp",
+      "suggestedMeal": "snack"
     },
     {
       "id": 2,
@@ -119,7 +120,8 @@
           "instruction": "Melt the coconut oil in a non-stick frying pan and fry large spoonfuls of the batter for 1 minute until bubbles form on the surface, then flip and cook for a further 30 seconds. Repeat with the remaining batter then stack up and top with the yoghurt. Drizzle over the remaining honey and serve with the blueberries."
         }
       ],
-      "image": "/images/almond-honey-pancakes.jpg"
+      "image": "/images/almond-honey-pancakes.webp",
+      "suggestedMeal": "breakfast"
     },
     {
       "id": 3,
@@ -184,7 +186,9 @@
           "instruction": "Spoon the beans into a bowl, top with the fried eggs and scatter over the parsley to serve."
         }
       ],
-      "image": "/images/bbq-beans-fried-eggs.jpg"
+      "image": "/images/bbq-beans-fried-eggs.webp",
+      "cookTime": "15 min",
+      "suggestedMeal": "breakfast"
     },
     {
       "id": 4,
@@ -194,7 +198,7 @@
       "ratingCount": 68,
       "cookTime": "15 min",
       "cookingMethod": "Good on the go",
-      "servings": 4,
+      "servings": 1,
       "ingredients": [
         {
           "item": "frozen mixed berries",
@@ -242,7 +246,8 @@
           "instruction": "Stir the protein powder into the yoghurt until well combined then layer up the yoghurt, berry mix and peanut butter in a jar or glass. Top with the granola to serve."
         }
       ],
-      "image": "/images/breakfast-parfait.jpg"
+      "image": "/images/breakfast-parfait.webp",
+      "suggestedMeal": "breakfast"
     },
     {
       "id": 5,
@@ -264,7 +269,7 @@
         },
         {
           "item": "small onion, peeled and finely sliced",
-          "amount": 4,
+          "amount": 2,
           "unit": "whole"
         },
         {
@@ -304,13 +309,13 @@
         },
         {
           "item": "turmeric",
-          "amount": 2,
+          "amount": 1,
           "unit": "tsp"
         },
         {
           "item": "tomato puree",
-          "amount": 8,
-          "unit": "tsp"
+          "amount": 2,
+          "unit": "tbsp"
         },
         {
           "item": "almond butter",
@@ -342,7 +347,8 @@
           "instruction": "Remove from the heat, stir through the yoghurt and season with salt and pepper. Microwave the poppadoms as per packet instructions and serve with the jalfrezi."
         }
       ],
-      "image": "/images/chicken-jalfrezi.jpg"
+      "image": "/images/chicken-jalfrezi.webp",
+      "cookTime": "30 min"
     },
     {
       "id": 6,
@@ -359,24 +365,39 @@
           "unit": "g"
         },
         {
-          "item": "skinless chicken thigh fillet, cut into large chunks",
+          "item": "onion, peeled and finely chopped",
+          "amount": 1,
+          "unit": "whole"
+        },
+        {
+          "item": "clove garlic, peeled and crushed",
+          "amount": 2,
+          "unit": "whole"
+        },
+        {
+          "item": "skinless chicken thigh fillet, cut into bite-sized pieces",
           "amount": 265,
           "unit": "g"
         },
         {
-          "item": "button mushrooms",
-          "amount": 150,
+          "item": "chestnut mushrooms, sliced",
+          "amount": 200,
           "unit": "g"
         },
         {
-          "item": "semi-skimmed milk",
-          "amount": 220,
+          "item": "plain flour",
+          "amount": 15,
+          "unit": "g"
+        },
+        {
+          "item": "chicken stock",
+          "amount": 600,
           "unit": "ml"
         },
         {
-          "item": "chicken gravy granules",
-          "amount": 20,
-          "unit": "g"
+          "item": "semi-skimmed milk",
+          "amount": 150,
+          "unit": "ml"
         },
         {
           "item": "creme fraiche",
@@ -384,19 +405,9 @@
           "unit": "g"
         },
         {
-          "item": "wholegrain mustard",
-          "amount": 2,
-          "unit": "tsp"
-        },
-        {
           "item": "baby spinach",
           "amount": 1,
           "unit": "handful"
-        },
-        {
-          "item": "tarragon, leaves chopped",
-          "amount": 1,
-          "unit": "small_bunch"
         },
         {
           "item": "salt and pepper",
@@ -404,26 +415,36 @@
           "unit": "to_taste"
         },
         {
-          "item": "puff pastry sheets",
-          "amount": 2,
+          "item": "parsley, chopped",
+          "amount": 1,
+          "unit": "small_bunch"
+        },
+        {
+          "item": "red chilli, finely sliced, to serve (optional)",
+          "amount": 1,
           "unit": "whole"
         }
       ],
       "method": [
         {
           "step": 1,
-          "instruction": "Melt the butter in a large saucepan, add the chicken and cook until browned."
+          "instruction": "Melt the butter in a large saucepan over a medium heat. Add the onion and cook for 5 minutes until soft, then add the garlic and chicken and cook for 4-5 minutes until the chicken is lightly browned."
         },
         {
           "step": 2,
-          "instruction": "Add the mushrooms and cook gently until softened."
+          "instruction": "Add the mushrooms and cook for 4-5 minutes until softened and any liquid has evaporated. Sprinkle over the flour and stir for a minute to coat everything."
         },
         {
           "step": 3,
-          "instruction": "Add the milk, gravy granules, creme fraiche and mustard, then add the spinach and tarragon. Season to taste and simmer until cooked through."
+          "instruction": "Gradually stir in the stock, bring to the boil, then reduce the heat and simmer for 15 minutes until the chicken is cooked through."
+        },
+        {
+          "step": 4,
+          "instruction": "Stir in the milk, creme fraiche and spinach and heat gently until the spinach has wilted (don't let it boil). Season to taste, ladle into bowls and scatter over the parsley and sliced chilli to serve."
         }
       ],
-      "image": "/images/chicken-mushroom-soup.jpg"
+      "image": "/images/chicken-mushroom-soup.webp",
+      "cookTime": "35 min"
     },
     {
       "id": 7,
@@ -460,7 +481,7 @@
         },
         {
           "item": "fresh thyme leaves",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         },
         {
@@ -516,7 +537,8 @@
           "instruction": "Lay the puff pastry over the top, trim the edges, brush with a little milk and cut a small slit in the centre to let steam escape. Bake for 20-25 minutes until the pastry is golden and puffed."
         }
       ],
-      "image": "/images/creamy-chicken-pie.jpg"
+      "image": "/images/creamy-chicken-pie.webp",
+      "cookTime": "55 min"
     },
     {
       "id": 8,
@@ -524,7 +546,7 @@
       "category": "General Meal",
       "rating": 4.7,
       "servings": 4,
-      "note": "Seasonal, spices and oils are increased proportionally to your servings. Add these ingredients gradually \u2013 as needed or to taste, and use your judgement to avoid adding too much.",
+      "note": "Seasonal, spices and oils are increased proportionally to your servings. Add these ingredients gradually – as needed or to taste, and use your judgement to avoid adding too much.",
       "ingredients": [
         {
           "item": "skinless salmon fillet",
@@ -581,8 +603,9 @@
           "instruction": "Put the empty pan back on the heat, add the oil and the garlic and gently cook for a minute. Remove from the heat, stir in the creme fraiche then tip in the pasta and asparagus. Add the lemon juice and a splash of the reserved cooking water then toss everything together with a pinch of salt and plenty of pepper. Flake the salmon into the pan and fold into the pasta. Transfer to a warmed bowl and serve."
         }
       ],
-      "image": "/images/creamy-salmon-asparagus-pasta.jpg",
-      "ratingCount": 138
+      "image": "/images/creamy-salmon-asparagus-pasta.webp",
+      "ratingCount": 138,
+      "cookTime": "25 min"
     },
     {
       "id": 9,
@@ -595,9 +618,14 @@
       "servings": 4,
       "ingredients": [
         {
-          "item": "medium egg noodles",
-          "amount": 160,
+          "item": "skinless chicken breast, sliced into thin strips",
+          "amount": 400,
           "unit": "g"
+        },
+        {
+          "item": "vegetable oil",
+          "amount": 1,
+          "unit": "tbsp"
         },
         {
           "item": "sesame oil",
@@ -605,46 +633,75 @@
           "unit": "tsp"
         },
         {
-          "item": "vegetable oil",
+          "item": "ginger, peeled and finely grated",
+          "amount": 30,
+          "unit": "g"
+        },
+        {
+          "item": "clove garlic, peeled and crushed",
+          "amount": 3,
+          "unit": "whole"
+        },
+        {
+          "item": "reduced-salt soy sauce",
           "amount": 4,
-          "unit": "tsp"
+          "unit": "tbsp"
         },
         {
-          "item": "smoked tofu, drained and diced",
-          "amount": 300,
+          "item": "honey",
+          "amount": 2,
+          "unit": "tbsp"
+        },
+        {
+          "item": "rice vinegar",
+          "amount": 1,
+          "unit": "tbsp"
+        },
+        {
+          "item": "sugar snap peas, halved",
+          "amount": 160,
           "unit": "g"
         },
         {
-          "item": "vegetarian kimchi",
-          "amount": 300,
+          "item": "straight-to-wok udon noodles",
+          "amount": 600,
           "unit": "g"
         },
         {
-          "item": "peanut butter",
-          "amount": 120,
+          "item": "baby spinach",
+          "amount": 100,
           "unit": "g"
         },
         {
           "item": "spring onions, sliced",
-          "amount": 160,
-          "unit": "g"
+          "amount": 4,
+          "unit": "whole"
+        },
+        {
+          "item": "sesame seeds",
+          "amount": 2,
+          "unit": "tsp"
         }
       ],
       "method": [
         {
           "step": 1,
-          "instruction": "Cook the noodles according to package instructions and drain."
+          "instruction": "Whisk the soy sauce, honey, rice vinegar and half of the ginger together in a small bowl to make the sauce."
         },
         {
           "step": 2,
-          "instruction": "Heat the oils in a wok or large pan and stir-fry the tofu and kimchi."
+          "instruction": "Heat the vegetable oil in a wok over a high heat. Add the chicken and stir-fry for 4-5 minutes until golden and cooked through. Add the garlic and the remaining ginger and stir-fry for 1 minute more."
         },
         {
           "step": 3,
-          "instruction": "Add the peanut butter and noodles, toss well and top with spring onions."
+          "instruction": "Add the sugar snap peas and stir-fry for 2 minutes, then add the udon noodles with a splash of water, loosening them with tongs, and cook for 2 minutes until heated through."
+        },
+        {
+          "step": 4,
+          "instruction": "Pour over the sauce and sesame oil, add the spinach and toss until the spinach has wilted and everything is glossy. Serve topped with the spring onions and sesame seeds."
         }
       ],
-      "image": "/images/ginger-chicken-udon.jpg"
+      "image": "/images/ginger-chicken-udon.webp"
     },
     {
       "id": 10,
@@ -656,51 +713,72 @@
       "note": "This method is based on making 1 serving. Use your own judgement and make adjustments where necessary.",
       "ingredients": [
         {
-          "item": "red pepper",
-          "amount": 1,
-          "unit": "whole"
+          "item": "large tomatoes, cut into wedges",
+          "amount": 150,
+          "unit": "g"
         },
         {
-          "item": "halloumi",
-          "amount": 1,
-          "unit": "whole"
+          "item": "cucumber, chopped",
+          "amount": 80,
+          "unit": "g"
         },
         {
-          "item": "chilli",
-          "amount": 1,
-          "unit": "whole"
+          "item": "yellow pepper, deseeded and chopped",
+          "amount": 60,
+          "unit": "g"
+        },
+        {
+          "item": "red onion, thinly sliced",
+          "amount": 25,
+          "unit": "g"
+        },
+        {
+          "item": "pitted kalamata olives",
+          "amount": 25,
+          "unit": "g"
         },
         {
           "item": "olive oil",
           "amount": 2,
-          "unit": "tbsp"
+          "unit": "tsp"
         },
         {
-          "item": "mayonnaise",
+          "item": "red wine vinegar",
           "amount": 1,
-          "unit": "tbsp"
+          "unit": "tsp"
         },
         {
-          "item": "lettuce",
+          "item": "dried oregano",
+          "amount": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "item": "salt and pepper",
           "amount": 1,
-          "unit": "serving"
+          "unit": "to_taste"
+        },
+        {
+          "item": "halloumi, sliced",
+          "amount": 80,
+          "unit": "g"
         }
       ],
       "method": [
         {
           "step": 1,
-          "instruction": "Set a griddle pan over a high heat, brush the pepper with half of the oil, season with salt and pepper then cook for a couple of minutes on each side until soft. Remove from the pan and set aside."
+          "instruction": "Put the tomatoes, cucumber, pepper, red onion and olives into a bowl. Whisk the oil, vinegar and oregano together with a pinch of salt and pepper, pour over the salad and toss gently."
         },
         {
           "step": 2,
-          "instruction": "Put the halloumi, mint and chilli in a bowl with the remaining oil, toss to coat then griddle for a minute on each side until golden and lightly charred."
+          "instruction": "Heat a griddle pan or non-stick frying pan over a high heat. Pat the halloumi dry with kitchen paper, then griddle for 1-2 minutes on each side until golden and charred."
         },
         {
           "step": 3,
-          "instruction": "Spread the inside of the bun with the mayonnaise then layer up with the pepper, halloumi and lettuce to serve."
+          "instruction": "Pile the salad into a bowl and top with the warm halloumi to serve."
         }
       ],
-      "image": "/images/greek-salad-halloumi.jpg"
+      "image": "/images/greek-salad-halloumi.webp",
+      "cookTime": "15 min"
     },
     {
       "id": 11,
@@ -712,13 +790,13 @@
       "ingredients": [
         {
           "item": "vegetable oil",
-          "amount": 2,
-          "unit": "tsp"
+          "amount": 1,
+          "unit": "tbsp"
         },
         {
-          "item": "sesame oil",
+          "item": "onion, peeled and finely chopped",
           "amount": 2,
-          "unit": "tsp"
+          "unit": "whole"
         },
         {
           "item": "clove garlic, peeled and crushed",
@@ -727,64 +805,76 @@
         },
         {
           "item": "ginger, peeled and grated",
-          "amount": 60,
+          "amount": 20,
           "unit": "g"
         },
         {
-          "item": "cooked long grain or jasmine rice, cooled",
-          "amount": 300,
+          "item": "skinless chicken breast, cut into bite-sized chunks",
+          "amount": 600,
           "unit": "g"
         },
         {
-          "item": "large egg, beaten",
-          "amount": 4,
-          "unit": "whole"
+          "item": "medium curry powder",
+          "amount": 3,
+          "unit": "tbsp"
         },
         {
-          "item": "thick-cut ham, chopped",
-          "amount": 180,
-          "unit": "g"
+          "item": "turmeric",
+          "amount": 1,
+          "unit": "tsp"
         },
         {
-          "item": "cooked skinless chicken breast, chopped",
-          "amount": 220,
-          "unit": "g"
+          "item": "reduced-fat tinned coconut milk",
+          "amount": 400,
+          "unit": "ml"
+        },
+        {
+          "item": "chicken stock",
+          "amount": 200,
+          "unit": "ml"
         },
         {
           "item": "frozen peas",
-          "amount": 180,
+          "amount": 160,
           "unit": "g"
-        },
-        {
-          "item": "spring onions, sliced",
-          "amount": 12,
-          "unit": "whole"
         },
         {
           "item": "salt and pepper",
           "amount": 1,
           "unit": "to_taste"
+        },
+        {
+          "item": "coriander, chopped",
+          "amount": 1,
+          "unit": "small_bunch"
+        },
+        {
+          "item": "chapatis or naan, warmed, to serve",
+          "amount": 4,
+          "unit": "whole"
         }
       ],
       "method": [
         {
           "step": 1,
-          "instruction": "Heat the oil in a wok or large frying pan, add the garlic and ginger and stir-fry briefly."
+          "instruction": "Heat the oil in a large, deep frying pan over a medium heat. Add the onion and fry for 6-8 minutes until soft and golden, then add the garlic and ginger and cook for 1 minute more."
         },
         {
           "step": 2,
-          "instruction": "Add the rice and break up any clumps, stir-frying until heated through."
+          "instruction": "Turn up the heat, add the chicken and fry for 4-5 minutes until sealed all over. Stir in the curry powder and turmeric and cook for 1 minute to toast the spices."
         },
         {
           "step": 3,
-          "instruction": "Push the rice to the side, add the beaten egg and scramble, then mix through the rice along with the ham, chicken and peas."
+          "instruction": "Pour in the coconut milk and stock, bring to a simmer and cook gently for 15 minutes, stirring occasionally, until the chicken is cooked through and the sauce has thickened."
         },
         {
           "step": 4,
-          "instruction": "Top with spring onions and season to taste with salt and pepper."
+          "instruction": "Stir in the peas and cook for 3 minutes more. Season to taste, scatter over the coriander and serve with warm chapatis or naan."
         }
       ],
-      "image": "/images/one-pan-chicken-curry.jpg"
+      "image": "/images/one-pan-chicken-curry.webp",
+      "cookTime": "35 min",
+      "cookingMethod": "Family friendly"
     },
     {
       "id": 12,
@@ -800,32 +890,32 @@
           "unit": "g"
         },
         {
-          "item": "vegetable stock",
+          "item": "hot vegetable stock",
           "amount": 200,
           "unit": "ml"
         },
         {
-          "item": "cooked skinless chicken breast",
+          "item": "cooked skinless chicken breast, chopped",
           "amount": 300,
           "unit": "g"
         },
         {
-          "item": "cherry tomatoes",
+          "item": "cherry tomatoes, halved",
           "amount": 200,
           "unit": "g"
         },
         {
-          "item": "cucumber",
+          "item": "cucumber, diced",
           "amount": 1,
           "unit": "whole"
         },
         {
-          "item": "red onion",
+          "item": "red onion, peeled and finely chopped",
           "amount": 1,
           "unit": "whole"
         },
         {
-          "item": "fresh mint",
+          "item": "fresh mint, leaves chopped",
           "amount": 1,
           "unit": "bunch"
         },
@@ -838,23 +928,29 @@
           "item": "olive oil",
           "amount": 2,
           "unit": "tbsp"
+        },
+        {
+          "item": "salt and pepper",
+          "amount": 1,
+          "unit": "to_taste"
         }
       ],
       "method": [
         {
           "step": 1,
-          "instruction": "Pour the hot stock over the couscous and let it absorb for 5 minutes."
+          "instruction": "Tip the couscous into a large bowl, pour over the hot stock, cover and leave for 5 minutes until the liquid has been absorbed. Fluff up with a fork and leave to cool slightly."
         },
         {
           "step": 2,
-          "instruction": "Mix in the cooked chicken, tomatoes, cucumber, red onion and mint."
+          "instruction": "Stir in the chicken, tomatoes, cucumber, red onion and mint."
         },
         {
           "step": 3,
-          "instruction": "Dress with lemon juice and olive oil, season to taste."
+          "instruction": "Whisk the lemon juice and olive oil together, pour over the salad, season to taste and toss to serve."
         }
       ],
-      "image": "/images/couscous-salad-chicken.jpg"
+      "image": "/images/couscous-salad-chicken.webp",
+      "cookTime": "15 min"
     },
     {
       "id": 13,
@@ -887,6 +983,11 @@
           "unit": "g"
         },
         {
+          "item": "tinned sweetcorn, drained",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
           "item": "red onion, sliced",
           "amount": 1,
           "unit": "whole"
@@ -908,14 +1009,14 @@
         },
         {
           "step": 3,
-          "instruction": "Layer with chicken, mozzarella, red onion and cheddar."
+          "instruction": "Layer with the chicken, sweetcorn, mozzarella, red onion and cheddar."
         },
         {
           "step": 4,
           "instruction": "Bake for 20-25 minutes until golden."
         }
       ],
-      "image": "/images/bbq-chicken-pizza.jpg"
+      "image": "/images/bbq-chicken-pizza.webp"
     },
     {
       "id": 14,
@@ -995,7 +1096,8 @@
           "instruction": "Serve on toasted rye sourdough bread."
         }
       ],
-      "image": "/images/chicken-mayo-sandwich.jpg"
+      "image": "/images/chicken-mayo-sandwich.webp",
+      "cookTime": "10 min"
     },
     {
       "id": 15,
@@ -1021,7 +1123,7 @@
         },
         {
           "item": "clove garlic, peeled and crushed",
-          "amount": 1,
+          "amount": 2,
           "unit": "whole"
         },
         {
@@ -1035,14 +1137,39 @@
           "unit": "g"
         },
         {
+          "item": "dried oregano",
+          "amount": 2,
+          "unit": "tsp"
+        },
+        {
           "item": "tinned chopped tomatoes",
-          "amount": 455,
+          "amount": 400,
           "unit": "g"
         },
         {
           "item": "salt and pepper",
           "amount": 1,
           "unit": "to_taste"
+        },
+        {
+          "item": "semi-skimmed milk",
+          "amount": 450,
+          "unit": "ml"
+        },
+        {
+          "item": "cornflour",
+          "amount": 30,
+          "unit": "g"
+        },
+        {
+          "item": "ground nutmeg",
+          "amount": 1,
+          "unit": "pinch"
+        },
+        {
+          "item": "parmesan or hard cheese, finely grated",
+          "amount": 40,
+          "unit": "g"
         },
         {
           "item": "fresh lasagne sheets",
@@ -1057,34 +1184,33 @@
         {
           "item": "green salad, to serve",
           "amount": 1,
-          "unit": "serving"
-        },
-        {
-          "item": "carrot, peeled and grated",
-          "amount": 1,
-          "unit": "whole"
-        },
-        {
-          "item": "lemon, juice",
-          "amount": 1,
-          "unit": "whole"
+          "unit": "to_taste"
         }
       ],
       "method": [
         {
           "step": 1,
-          "instruction": "Preheat the oven to 180C. Heat the oil in a saucepan, add the onion and garlic and fry for 4-5 minutes until soft. Increase the heat, add the beef and fry until browned. Add the tomato puree and spices, fry for a minute then pour in the chopped tomatoes and a splash of water. Bring to a simmer then cook gently for 30 minutes."
+          "instruction": "Preheat the oven to 180C. Heat the oil in a large saucepan, add the onion, carrot and garlic and fry for 5 minutes until soft. Increase the heat, add the beef and fry until browned, breaking it up with a wooden spoon."
         },
         {
           "step": 2,
-          "instruction": "Layer the beef sauce with the lasagne sheets in a baking dish."
+          "instruction": "Stir in the tomato puree and oregano and cook for a minute, then pour in the chopped tomatoes and a splash of water. Bring to a simmer and cook gently for 20-30 minutes until rich and thick. Season to taste."
         },
         {
           "step": 3,
-          "instruction": "Top with breadcrumbs and bake for 20 minutes until golden."
+          "instruction": "Meanwhile make the white sauce. Whisk the cornflour with a few tablespoons of the milk to make a smooth paste. Heat the remaining milk in a saucepan until steaming, then whisk in the paste and keep whisking over a medium heat for 2-3 minutes until thickened. Remove from the heat, stir in the nutmeg and half of the parmesan and season."
+        },
+        {
+          "step": 4,
+          "instruction": "Spoon a third of the beef sauce into an ovenproof dish, cover with a layer of lasagne sheets and then a thin layer of white sauce. Repeat twice more, finishing with a layer of white sauce."
+        },
+        {
+          "step": 5,
+          "instruction": "Mix the breadcrumbs with the remaining parmesan and scatter over the top. Bake for 35-40 minutes until golden and bubbling and the pasta is tender. Leave to rest for 5 minutes, then serve with a green salad."
         }
       ],
-      "image": "/images/beef-lasagne.jpg"
+      "image": "/images/beef-lasagne.webp",
+      "cookTime": "1 hr 15 min"
     },
     {
       "id": 16,
@@ -1144,7 +1270,7 @@
         },
         {
           "item": "parsley, finely chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         }
       ],
@@ -1158,9 +1284,10 @@
           "instruction": "Add the pepper and garlic to the pan, fry for a couple of minutes until soft then stir in the cajun seasoning and thyme. Add the rice, return the chicken and chorizo to the pan, then pour in the chopped tomatoes and stock. Bring to a simmer, cover with a lid then cook gently for 20 mins until the rice is tender. Season to taste, stir in the parsley and serve."
         }
       ],
-      "image": "/images/chicken-chorizo-jambalaya.jpg",
+      "image": "/images/chicken-chorizo-jambalaya.webp",
       "rating": 4.9,
-      "ratingCount": 288
+      "ratingCount": 288,
+      "cookTime": "40 min"
     },
     {
       "id": 17,
@@ -1170,11 +1297,11 @@
       "ratingCount": 159,
       "servings": 3,
       "note": "This recipe works best when making 3 servings at once.",
-      "image": "/images/chicken-mushroom-pie.jpg",
+      "image": "/images/chicken-mushroom-pie.webp",
       "ingredients": [
         {
           "item": "butter",
-          "amount": 15,
+          "amount": 25,
           "unit": "g"
         },
         {
@@ -1231,7 +1358,7 @@
       "method": [
         {
           "step": 1,
-          "instruction": "Preheat the oven to 200C. Melt the butter in a large saucepan, add the chicken and fry in batches for 4-5 minutes until golden. Transfer to a plate with a slotted spoon. Add the mushrooms to the pan and fry for 3-4 minutes until golden. Remove the mushrooms from the pan and transfer to the plate with the chicken."
+          "instruction": "Preheat the oven to 200C. Melt two-thirds of the butter in a large saucepan, add the chicken and fry in batches for 4-5 minutes until golden. Transfer to a plate with a slotted spoon. Add the mushrooms to the pan and fry for 3-4 minutes until golden. Remove the mushrooms from the pan and transfer to the plate with the chicken."
         },
         {
           "step": 2,
@@ -1239,9 +1366,10 @@
         },
         {
           "step": 3,
-          "instruction": "Brush the filo sheets with the melted butter then roughly scrunch up the pastry and lay over the filling, tucking the edges in. Bake for 20-25 minutes until the pastry is crisp and golden. Remove from the oven and leave to cool for a few minutes before serving."
+          "instruction": "Melt the remaining butter and brush it over the filo sheets then roughly scrunch up the pastry and lay over the filling, tucking the edges in. Bake for 20-25 minutes until the pastry is crisp and golden. Remove from the oven and leave to cool for a few minutes before serving."
         }
-      ]
+      ],
+      "cookTime": "45 min"
     },
     {
       "id": 18,
@@ -1252,7 +1380,7 @@
       "cookTime": "30 min",
       "cookingMethod": "Batch cooking",
       "servings": 4,
-      "image": "/images/chickpea-ratatouille.jpg",
+      "image": "/images/chickpea-ratatouille.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -1301,7 +1429,7 @@
         },
         {
           "item": "basil, leaves torn",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         },
         {
@@ -1327,7 +1455,7 @@
         },
         {
           "step": 2,
-          "instruction": "Meanwhile pat the feta dry with kitchen paper and cut into two equal pieces. Heat a dry frying pan over a medium to high heat, add the feta and cook for 3-4 minutes until the underside is crisp and golden. Carefully turn the cheese and cook for a further 3-4 minutes."
+          "instruction": "Meanwhile pat the feta dry with kitchen paper and cut into 4 equal slices. Heat a dry frying pan over a medium to high heat, add the feta and cook for 3-4 minutes until the underside is crisp and golden. Carefully turn the cheese and cook for a further 3-4 minutes."
         },
         {
           "step": 3,
@@ -1344,7 +1472,7 @@
       "cookTime": "50 min",
       "cookingMethod": "Good to freeze",
       "servings": 4,
-      "image": "/images/chilli-beef-nachos.jpg",
+      "image": "/images/chilli-beef-nachos.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -1383,7 +1511,7 @@
         },
         {
           "item": "ground cinnamon",
-          "amount": 2,
+          "amount": 0.5,
           "unit": "tsp"
         },
         {
@@ -1403,7 +1531,7 @@
         },
         {
           "item": "red chilli, sliced",
-          "amount": 4,
+          "amount": 1,
           "unit": "whole"
         },
         {
@@ -1413,7 +1541,7 @@
         },
         {
           "item": "coriander, finely chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         }
       ],
@@ -1441,7 +1569,7 @@
       "cookTime": "25 min",
       "cookingMethod": "Good to freeze",
       "servings": 4,
-      "image": "/images/chilli-con-carne.jpg",
+      "image": "/images/chilli-con-carne.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -1510,7 +1638,7 @@
         },
         {
           "item": "coriander, leaves torn",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         }
       ],
@@ -1536,7 +1664,7 @@
       "rating": 4.7,
       "ratingCount": 80,
       "servings": 4,
-      "image": "/images/creamy-chicken-curry-coconut-rice.jpg",
+      "image": "/images/creamy-chicken-curry-coconut-rice.webp",
       "ingredients": [
         {
           "item": "coconut oil",
@@ -1560,7 +1688,7 @@
         },
         {
           "item": "ginger, peeled and grated",
-          "amount": 80,
+          "amount": 25,
           "unit": "g"
         },
         {
@@ -1605,7 +1733,7 @@
         },
         {
           "item": "coriander, finely chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         }
       ],
@@ -1618,7 +1746,8 @@
           "step": 2,
           "instruction": "Meanwhile pour the coconut milk, rice and water into a saucepan, bring to the boil then immediately turn the heat down to its lowest setting. Cover with a lid and cook for 10 minutes, adding an extra splash of water if needed, then remove from the heat and leave to stand for 5 minutes. Fluff the rice up with a fork and serve with the chicken curry and a scattering of coriander."
         }
-      ]
+      ],
+      "cookTime": "40 min"
     },
     {
       "id": 22,
@@ -1627,7 +1756,7 @@
       "rating": 4.4,
       "ratingCount": 46,
       "servings": 4,
-      "image": "/images/creamy-tomato-pasta.jpg",
+      "image": "/images/creamy-tomato-pasta.webp",
       "ingredients": [
         {
           "item": "unsalted roasted cashew nuts, crushed",
@@ -1666,7 +1795,7 @@
         },
         {
           "item": "basil, leaves torn",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         }
       ],
@@ -1683,7 +1812,8 @@
           "step": 3,
           "instruction": "Meanwhile cook the pasta according to the packet instructions, drain then stir into the sauce. Toss through the basil leaves to serve."
         }
-      ]
+      ],
+      "cookTime": "25 min"
     },
     {
       "id": 23,
@@ -1692,7 +1822,7 @@
       "rating": 4.7,
       "ratingCount": 15,
       "servings": 4,
-      "image": "/images/lamb-shish-kebabs.jpg",
+      "image": "/images/lamb-shish-kebabs.webp",
       "ingredients": [
         {
           "item": "lamb leg steak, diced",
@@ -1766,7 +1896,7 @@
         },
         {
           "item": "mint, chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         }
       ],
@@ -1783,7 +1913,8 @@
           "step": 3,
           "instruction": "To serve, split the warm pitta open and pile on the tzatziki, lamb, tomato, onion and feta."
         }
-      ]
+      ],
+      "cookTime": "30 min"
     },
     {
       "id": 24,
@@ -1792,7 +1923,7 @@
       "rating": 4.7,
       "ratingCount": 53,
       "servings": 4,
-      "image": "/images/simple-pesto-salmon.jpg",
+      "image": "/images/simple-pesto-salmon.webp",
       "ingredients": [
         {
           "item": "salmon fillet",
@@ -1829,7 +1960,8 @@
           "step": 2,
           "instruction": "While the fish is cooking, boil the broccoli for around 4 minutes and add the peas for the last few minutes. Serve everything together and tuck in."
         }
-      ]
+      ],
+      "cookTime": "15 min"
     },
     {
       "id": 25,
@@ -1838,11 +1970,11 @@
       "rating": 4.3,
       "ratingCount": 80,
       "servings": 4,
-      "image": "/images/simple-sausage-stew.jpg",
+      "image": "/images/simple-sausage-stew.webp",
       "ingredients": [
         {
           "item": "olive oil",
-          "amount": 8,
+          "amount": 2,
           "unit": "tsp"
         },
         {
@@ -1895,7 +2027,8 @@
           "step": 2,
           "instruction": "Add the tomatoes, butter beans, paprika, stock, mustard and stir everything together. Leave to simmer for 5 minutes, or until the stew has thickened a little. Season to taste and serve up!"
         }
-      ]
+      ],
+      "cookTime": "25 min"
     },
     {
       "id": 26,
@@ -1904,7 +2037,7 @@
       "rating": 4.3,
       "ratingCount": 40,
       "servings": 4,
-      "image": "/images/bolognese-pasta-bake.jpg",
+      "image": "/images/bolognese-pasta-bake.webp",
       "ingredients": [
         {
           "item": "dried pasta such as rigatoni, penne or fusilli",
@@ -1938,8 +2071,8 @@
         },
         {
           "item": "dried oregano",
-          "amount": 4,
-          "unit": "pinch"
+          "amount": 1,
+          "unit": "tsp"
         },
         {
           "item": "salt and pepper",
@@ -1960,6 +2093,11 @@
           "item": "parmesan or hard cheese, finely grated",
           "amount": 40,
           "unit": "g"
+        },
+        {
+          "item": "green salad, to serve",
+          "amount": 1,
+          "unit": "to_taste"
         }
       ],
       "method": [
@@ -1979,7 +2117,8 @@
           "step": 4,
           "instruction": "Whisk the cornflour with the quark and a splash of pasta water then stir through the bolognese sauce along with the cooked pasta. Tip everything into an oven-proof dish, scatter over the parmesan and bake for 15-20 minutes until the cheese is golden. Serve with a green salad."
         }
-      ]
+      ],
+      "cookTime": "40 min"
     },
     {
       "id": 27,
@@ -1991,7 +2130,7 @@
       "cookingMethod": "Good on the go",
       "servings": 12,
       "note": "This recipe works best when making 12 servings at once.",
-      "image": "/images/no-bake-energy-bars.jpg",
+      "image": "/images/no-bake-energy-bars.webp",
       "ingredients": [
         {
           "item": "maple syrup",
@@ -2033,7 +2172,8 @@
           "step": 2,
           "instruction": "Tip the mixture into a 20cm square cake tin lined with greaseproof paper and press down with the back of a spoon. Chill for 2 hours until firm before cutting into equal-sized bars."
         }
-      ]
+      ],
+      "suggestedMeal": "snack"
     },
     {
       "id": 28,
@@ -2042,7 +2182,7 @@
       "rating": 4.5,
       "ratingCount": 26,
       "servings": 4,
-      "image": "/images/chicken-goats-cheese-gnocchi.jpg",
+      "image": "/images/chicken-goats-cheese-gnocchi.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -2099,7 +2239,8 @@
           "step": 2,
           "instruction": "Stir through the artichoke and leave to heat through for a few minutes then spoon into a serving bowl. Crumble over the goats' cheese and serve with the rocket."
         }
-      ]
+      ],
+      "cookTime": "20 min"
     },
     {
       "id": 29,
@@ -2108,7 +2249,7 @@
       "rating": 4.8,
       "ratingCount": 277,
       "servings": 4,
-      "image": "/images/halloumi-burger.jpg",
+      "image": "/images/halloumi-burger.webp",
       "ingredients": [
         {
           "item": "red pepper, deseeded and quartered",
@@ -2132,12 +2273,12 @@
         },
         {
           "item": "mint, chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         },
         {
           "item": "red chilli, finely chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "whole"
         },
         {
@@ -2169,7 +2310,8 @@
           "step": 3,
           "instruction": "Spread the inside of the bun with the mayonnaise then layer up with the pepper, halloumi and lettuce to serve."
         }
-      ]
+      ],
+      "cookTime": "15 min"
     },
     {
       "id": 30,
@@ -2178,7 +2320,7 @@
       "rating": 4.5,
       "ratingCount": 8,
       "servings": 4,
-      "image": "/images/lamb-kofta-houmous.jpg",
+      "image": "/images/lamb-kofta-houmous.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -2237,7 +2379,7 @@
         },
         {
           "item": "coriander, chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         }
       ],
@@ -2254,7 +2396,8 @@
           "step": 3,
           "instruction": "Heat the remaining oil in a frying pan, add the meatballs and fry over a medium heat for 10 minutes until golden brown and cooked through. Spread the houmous on a plate, top with the meatballs then scatter over the remaining onion, smoked paprika and the coriander."
         }
-      ]
+      ],
+      "cookTime": "45 min"
     },
     {
       "id": 31,
@@ -2263,7 +2406,7 @@
       "rating": 4.6,
       "ratingCount": 81,
       "servings": 4,
-      "image": "/images/kimchi-peanut-noodles.jpg",
+      "image": "/images/kimchi-peanut-noodles.webp",
       "ingredients": [
         {
           "item": "medium egg noodles",
@@ -2310,7 +2453,8 @@
           "step": 2,
           "instruction": "Heat the oils in a wok, add the tofu and fry for 2-3 minutes. Add the kimchi, fry for a couple of minutes then add the peanut butter and stir until melted. Add enough hot water to loosen the sauce then add the cooked noodles and spring onions and toss everything together. Transfer to a bowl and serve."
         }
-      ]
+      ],
+      "cookTime": "15 min"
     },
     {
       "id": 32,
@@ -2321,7 +2465,7 @@
       "cookTime": "30 min",
       "cookingMethod": "Batch cooking",
       "servings": 4,
-      "image": "/images/lean-muscle-mince.jpg",
+      "image": "/images/lean-muscle-mince.webp",
       "ingredients": [
         {
           "item": "coconut oil",
@@ -2350,12 +2494,12 @@
         },
         {
           "item": "mixed dried herbs",
-          "amount": 8,
+          "amount": 2,
           "unit": "tsp"
         },
         {
           "item": "smoked paprika",
-          "amount": 8,
+          "amount": 3,
           "unit": "tsp"
         },
         {
@@ -2369,8 +2513,8 @@
           "unit": "tbsp"
         },
         {
-          "item": "stock cube",
-          "amount": 4,
+          "item": "beef stock cube",
+          "amount": 1,
           "unit": "whole"
         },
         {
@@ -2408,7 +2552,7 @@
       "cookTime": "50 min",
       "cookingMethod": "Longer recipe",
       "servings": 4,
-      "image": "/images/low-carb-fish-pie.jpg",
+      "image": "/images/low-carb-fish-pie.webp",
       "ingredients": [
         {
           "item": "cauliflower florets, sliced",
@@ -2478,7 +2622,7 @@
       "rating": 4.8,
       "ratingCount": 12,
       "servings": 4,
-      "image": "/images/mexican-black-bean-bowl.jpg",
+      "image": "/images/mexican-black-bean-bowl.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -2517,12 +2661,12 @@
         },
         {
           "item": "salt",
-          "amount": 4,
+          "amount": 1,
           "unit": "pinch"
         },
         {
           "item": "coriander, finely chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         },
         {
@@ -2578,7 +2722,8 @@
           "step": 4,
           "instruction": "Mix the salsa ingredients together in a small bowl. Spoon the cauliflower rice into a bowl and top with the black beans, fried eggs and salsa then finish with a dollop of quark."
         }
-      ]
+      ],
+      "cookTime": "20 min"
     },
     {
       "id": 35,
@@ -2588,7 +2733,7 @@
       "ratingCount": 30,
       "cookTime": "55 min",
       "servings": 4,
-      "image": "/images/pork-souvlaki.jpg",
+      "image": "/images/pork-souvlaki.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -2647,7 +2792,7 @@
         },
         {
           "item": "mint, leaves chopped, plus extra for garnish",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         },
         {
@@ -2678,7 +2823,7 @@
       "rating": 4.8,
       "ratingCount": 100,
       "servings": 4,
-      "image": "/images/shredded-chicken-nachos.jpg",
+      "image": "/images/shredded-chicken-nachos.webp",
       "ingredients": [
         {
           "item": "tinned chopped tomatoes",
@@ -2732,7 +2877,7 @@
         },
         {
           "item": "coriander, chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         }
       ],
@@ -2749,7 +2894,8 @@
           "step": 3,
           "instruction": "Pile the tortilla chips onto a plate and top with the shredded chicken, cheese, jalapenos and soured cream. Scatter over the coriander to serve."
         }
-      ]
+      ],
+      "cookTime": "20 min"
     },
     {
       "id": 37,
@@ -2759,7 +2905,7 @@
       "ratingCount": 78,
       "servings": 7,
       "note": "This recipe works best when making 7 servings at once.",
-      "image": "/images/chocolate-hazelnut-granola.jpg",
+      "image": "/images/chocolate-hazelnut-granola.webp",
       "ingredients": [
         {
           "item": "rolled oats",
@@ -2811,7 +2957,9 @@
           "step": 2,
           "instruction": "Tip everything into a large roasting tray then pat down the ingredients to form an even layer. Bake for 20 minutes, stirring occasionally, until golden and crisp. Remove from the oven, leave to cool then stir in the chocolate. Serve each portion of granola with a portion of the yoghurt."
         }
-      ]
+      ],
+      "cookTime": "30 min",
+      "suggestedMeal": "breakfast"
     },
     {
       "id": 38,
@@ -2821,7 +2969,7 @@
       "ratingCount": 151,
       "cookTime": "10 min",
       "servings": 4,
-      "image": "/images/special-fried-rice.jpg",
+      "image": "/images/special-fried-rice.webp",
       "ingredients": [
         {
           "item": "vegetable oil",
@@ -2840,7 +2988,7 @@
         },
         {
           "item": "ginger, peeled and grated",
-          "amount": 60,
+          "amount": 20,
           "unit": "g"
         },
         {
@@ -2901,7 +3049,7 @@
       "rating": 4.6,
       "ratingCount": 40,
       "servings": 4,
-      "image": "/images/spicy-peanut-noodles.jpg",
+      "image": "/images/spicy-peanut-noodles.webp",
       "ingredients": [
         {
           "item": "udon noodles",
@@ -2971,7 +3119,8 @@
           "step": 4,
           "instruction": "Top with spring onions and peanuts to serve."
         }
-      ]
+      ],
+      "cookTime": "20 min"
     },
     {
       "id": 40,
@@ -2980,7 +3129,7 @@
       "rating": 4.7,
       "ratingCount": 69,
       "servings": 4,
-      "image": "/images/tomato-pesto-panini.jpg",
+      "image": "/images/tomato-pesto-panini.webp",
       "ingredients": [
         {
           "item": "small panini or sub roll, sliced lengthways",
@@ -3017,7 +3166,8 @@
           "step": 2,
           "instruction": "Heat a non-stick frying pan over a medium heat and lay the panini in the pan. Place a second pan on top of the panini to press it down then cook for 3 minutes on each side or until the cheese is completely melted. Leave to cool for a minute before serving."
         }
-      ]
+      ],
+      "cookTime": "15 min"
     },
     {
       "id": 41,
@@ -3028,7 +3178,7 @@
       "cookTime": "10 min",
       "cookingMethod": "Family friendly",
       "servings": 4,
-      "image": "/images/tuna-melt-toast.jpg",
+      "image": "/images/tuna-melt-toast.webp",
       "ingredients": [
         {
           "item": "tinned tuna in water or brine, drained",
@@ -3051,7 +3201,7 @@
           "unit": "to_taste"
         },
         {
-          "item": "slice bread, toasted",
+          "item": "bread, toasted",
           "amount": 4,
           "unit": "slices"
         },
@@ -3088,7 +3238,7 @@
       "rating": 4.3,
       "ratingCount": 125,
       "servings": 4,
-      "image": "/images/banana-cinnamon-pancakes.jpg",
+      "image": "/images/banana-cinnamon-pancakes.webp",
       "ingredients": [
         {
           "item": "fat-free quark",
@@ -3107,7 +3257,7 @@
         },
         {
           "item": "salt",
-          "amount": 4,
+          "amount": 1,
           "unit": "pinch"
         },
         {
@@ -3127,8 +3277,8 @@
         },
         {
           "item": "ground cinnamon",
-          "amount": 4,
-          "unit": "pinch"
+          "amount": 1,
+          "unit": "tsp"
         }
       ],
       "method": [
@@ -3144,7 +3294,9 @@
           "step": 3,
           "instruction": "Fold or stack the pancakes and serve with the banana, maple syrup and sprinkle of cinnamon."
         }
-      ]
+      ],
+      "cookTime": "20 min",
+      "suggestedMeal": "breakfast"
     },
     {
       "id": 43,
@@ -3153,32 +3305,27 @@
       "rating": 4.9,
       "ratingCount": 238,
       "servings": 4,
-      "image": "/images/banana-maple-porridge.jpg",
+      "image": "/images/banana-maple-porridge.webp",
       "ingredients": [
         {
           "item": "rolled oats",
-          "amount": 90,
+          "amount": 200,
           "unit": "g"
         },
         {
-          "item": "unsalted butter",
-          "amount": 35,
-          "unit": "g"
-        },
-        {
-          "item": "maple syrup",
-          "amount": 25,
-          "unit": "g"
-        },
-        {
-          "item": "light brown sugar",
-          "amount": 45,
-          "unit": "g"
+          "item": "semi-skimmed milk",
+          "amount": 800,
+          "unit": "ml"
         },
         {
           "item": "ground cinnamon",
           "amount": 1,
           "unit": "tsp"
+        },
+        {
+          "item": "small bananas, peeled",
+          "amount": 4,
+          "unit": "whole"
         },
         {
           "item": "raisins",
@@ -3187,7 +3334,7 @@
         },
         {
           "item": "fat-free yoghurt, greek or natural",
-          "amount": 365,
+          "amount": 200,
           "unit": "g"
         },
         {
@@ -3196,25 +3343,32 @@
           "unit": "g"
         },
         {
-          "item": "small bananas, peeled and sliced",
+          "item": "pecans, roughly chopped",
+          "amount": 30,
+          "unit": "g"
+        },
+        {
+          "item": "maple syrup",
           "amount": 4,
-          "unit": "whole"
+          "unit": "tbsp"
         }
       ],
       "method": [
         {
           "step": 1,
-          "instruction": "Combine the oats, butter, maple syrup, sugar and cinnamon in a saucepan over medium heat. Cook gently, stirring, until the butter has melted and the oats are well coated."
+          "instruction": "Put the oats, milk and cinnamon into a saucepan over a medium heat. Bring to a gentle simmer and cook for 4-5 minutes, stirring often, until thick and creamy."
         },
         {
           "step": 2,
-          "instruction": "Stir in the raisins and a splash of water. Cook for a few minutes until thickened to your liking."
+          "instruction": "Mash two of the bananas and stir them into the porridge with the raisins, adding a splash of water if it is too thick. Slice the remaining bananas."
         },
         {
           "step": 3,
-          "instruction": "Whisk the protein powder into the yoghurt until smooth. Spoon the porridge into bowls, top with the yoghurt mixture and sliced banana, drizzle with extra maple syrup."
+          "instruction": "Whisk the protein powder into the yoghurt until smooth. Spoon the porridge into bowls and top with the yoghurt, sliced banana and pecans, then drizzle over the maple syrup."
         }
-      ]
+      ],
+      "cookTime": "10 min",
+      "suggestedMeal": "breakfast"
     },
     {
       "id": 44,
@@ -3223,7 +3377,7 @@
       "rating": 4.7,
       "ratingCount": 73,
       "servings": 4,
-      "image": "/images/cheese-stuffed-burger.jpg",
+      "image": "/images/cheese-stuffed-burger.webp",
       "ingredients": [
         {
           "item": "5% fat beef mince",
@@ -3288,17 +3442,18 @@
         },
         {
           "step": 2,
-          "instruction": "Meanwhile put the beef into a bowl and season with smoked paprika, salt and pepper. Using wet hands, shape the mixture into two balls then flatten out. Make a dent in the centre of each with your thumb then fill with the cheese. Press the two halves together to seal then flatten out into a patty slightly larger than the burger bun."
+          "instruction": "Meanwhile put the beef into a bowl and season with the smoked paprika, salt and pepper. Using wet hands, divide the mixture into 8 equal pieces and flatten each into a thin patty. Put the cheese in the centre of 4 of the patties, top with the remaining patties and press the edges together to seal, shaping into 4 burgers slightly larger than the buns."
         },
         {
           "step": 3,
-          "instruction": "Heat a griddle pan over a high heat and cook the burger for 7-8 minutes, turning regularly, until cooked through. Transfer to a warm plate to rest."
+          "instruction": "Heat a griddle pan over a high heat and cook the burgers for 7-8 minutes, turning regularly, until cooked through. Transfer to a warm plate to rest."
         },
         {
           "step": 4,
-          "instruction": "Mix the mayonnaise and ketchup together, spread over the cut sides of the bun and lay the burger on top of the bun base. Add the lettuce, sliced tomato and the bun top then serve with the sweet potato fries."
+          "instruction": "Mix the mayonnaise and ketchup together, spread over the cut sides of the buns and lay the burgers on the bun bases. Add the lettuce, sliced tomato and bun tops, then serve with the sweet potato fries."
         }
-      ]
+      ],
+      "cookTime": "30 min"
     },
     {
       "id": 45,
@@ -3307,7 +3462,7 @@
       "rating": 4.5,
       "ratingCount": 115,
       "servings": 4,
-      "image": "/images/chicken-arrabbiata.jpg",
+      "image": "/images/chicken-arrabbiata.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -3366,7 +3521,7 @@
         },
         {
           "item": "basil, leaves torn",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         }
       ],
@@ -3387,7 +3542,8 @@
           "step": 4,
           "instruction": "Add the pasta to the sauce along with the basil, stir to combine and serve."
         }
-      ]
+      ],
+      "cookTime": "30 min"
     },
     {
       "id": 46,
@@ -3397,7 +3553,7 @@
       "ratingCount": 61,
       "cookTime": "50 min",
       "servings": 4,
-      "image": "/images/chicken-katsu-curry.jpg",
+      "image": "/images/chicken-katsu-curry.webp",
       "ingredients": [
         {
           "item": "vegetable oil",
@@ -3411,7 +3567,7 @@
         },
         {
           "item": "ginger, peeled and grated",
-          "amount": 40,
+          "amount": 20,
           "unit": "g"
         },
         {
@@ -3441,7 +3597,7 @@
         },
         {
           "item": "salt",
-          "amount": 4,
+          "amount": 1,
           "unit": "pinch"
         },
         {
@@ -3478,19 +3634,19 @@
       "method": [
         {
           "step": 1,
-          "instruction": "Heat half of the oil in a large saucepan, season the chicken with salt and pepper then fry until golden brown. Remove from the pan and set aside."
+          "instruction": "Make the sauce. Heat 2 teaspoons of the oil in a saucepan, add the onion, garlic, ginger and apple and fry for 5 minutes until soft. Add the curry powder and turmeric, fry for a minute, then pour in the stock and add the salt. Simmer for 15 minutes, then blend until smooth if you like."
         },
         {
           "step": 2,
-          "instruction": "Heat the remaining oil, add the onion, garlic, ginger and apple and fry for 5 minutes until soft. Add the curry powder and turmeric, fry for a minute then pour in the stock. Bring to a simmer and cook for 10 minutes."
+          "instruction": "Meanwhile cook the rice according to the packet instructions."
         },
         {
           "step": 3,
-          "instruction": "Meanwhile coat the chicken in flour, then beaten egg, then breadcrumbs. Heat the rest of the oil and shallow fry the chicken until golden and cooked through, about 4-5 minutes per side."
+          "instruction": "Slice each chicken breast in half horizontally to make thin escalopes. Put the flour, beaten egg and breadcrumbs into three shallow bowls, then coat each piece of chicken in flour, then egg, then breadcrumbs."
         },
         {
           "step": 4,
-          "instruction": "Cook the rice according to packet instructions. Slice the chicken and serve with the curry sauce, rice and salad."
+          "instruction": "Heat the remaining oil in a large frying pan over a medium heat and fry the chicken for 3-4 minutes on each side until golden and cooked through. Slice and serve with the rice, curry sauce and salad leaves."
         }
       ]
     },
@@ -3502,7 +3658,7 @@
       "ratingCount": 40,
       "cookTime": "40 min",
       "servings": 4,
-      "image": "/images/chilli-cheese-fries.jpg",
+      "image": "/images/chilli-cheese-fries.webp",
       "ingredients": [
         {
           "item": "potato, cut into wedges",
@@ -3551,7 +3707,7 @@
         },
         {
           "item": "salt",
-          "amount": 4,
+          "amount": 1,
           "unit": "pinch"
         },
         {
@@ -3571,7 +3727,7 @@
         },
         {
           "item": "coriander, leaves torn",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         }
       ],
@@ -3601,7 +3757,7 @@
       "rating": 4.9,
       "ratingCount": 64,
       "servings": 1,
-      "image": "/images/fish-finger-sandwich.jpg",
+      "image": "/images/fish-finger-sandwich.webp",
       "ingredients": [
         {
           "item": "chunky cod fish fingers",
@@ -3624,7 +3780,7 @@
           "unit": "whole"
         },
         {
-          "item": "slices sourdough bread, toasted",
+          "item": "sourdough bread, toasted",
           "amount": 2,
           "unit": "slices"
         },
@@ -3656,7 +3812,8 @@
           "step": 4,
           "instruction": "Spread one of the pieces of toast with ketchup, pile the spinach and fish fingers on top then add the fried egg. Season with a little black pepper, top with the second slice of toast and tuck in."
         }
-      ]
+      ],
+      "cookTime": "20 min"
     },
     {
       "id": 49,
@@ -3665,7 +3822,7 @@
       "rating": 4.5,
       "ratingCount": 31,
       "servings": 4,
-      "image": "/images/creamy-cajun-chicken-pasta.jpg",
+      "image": "/images/creamy-cajun-chicken-pasta.webp",
       "ingredients": [
         {
           "item": "dried pasta such as rigatoni, penne or fusilli",
@@ -3721,7 +3878,8 @@
           "step": 3,
           "instruction": "Stir the quark through the chicken with a splash of pasta water to loosen. Add the pasta and peas, toss to coat. Season to taste."
         }
-      ]
+      ],
+      "cookTime": "20 min"
     },
     {
       "id": 50,
@@ -3730,7 +3888,7 @@
       "rating": 4.7,
       "ratingCount": 90,
       "servings": 4,
-      "image": "/images/crispy-chicken-burger.jpg",
+      "image": "/images/crispy-chicken-burger.webp",
       "ingredients": [
         {
           "item": "skinless chicken breast",
@@ -3805,18 +3963,19 @@
           "step": 4,
           "instruction": "Spread mayonnaise on the buns, top with lettuce, the crispy chicken and pickles."
         }
-      ]
+      ],
+      "cookTime": "50 min"
     },
     {
       "id": 51,
-      "name": "Mac and Cheese",
+      "name": "Chicken Mac and Cheese",
       "category": "Refuel Meal",
       "rating": 4.6,
       "ratingCount": 119,
       "cookTime": "25 min",
       "cookingMethod": "Batch cooking",
       "servings": 4,
-      "image": "/images/mac-and-cheese.jpg",
+      "image": "/images/mac-and-cheese.webp",
       "ingredients": [
         {
           "item": "macaroni",
@@ -3866,7 +4025,7 @@
         },
         {
           "step": 2,
-          "instruction": "While the pasta cooks heat a non-stick frying pan, season the chicken with salt and pepper and fry for 3-4 minutes or until cooked through."
+          "instruction": "While the pasta cooks, heat the oil in a non-stick frying pan, season the chicken with salt and pepper and fry for 5-6 minutes until golden and cooked through."
         },
         {
           "step": 3,
@@ -3885,7 +4044,7 @@
       "rating": 4.3,
       "ratingCount": 69,
       "servings": 4,
-      "image": "/images/tuna-pasta.jpg",
+      "image": "/images/tuna-pasta.webp",
       "ingredients": [
         {
           "item": "dried pasta such as rigatoni, penne or fusilli",
@@ -3927,7 +4086,8 @@
           "step": 2,
           "instruction": "Return the pasta and peas to the pan, add the tuna, cream cheese and olive oil along with a splash of pasta water. Stir to combine until you have a creamy sauce. Season to taste and serve."
         }
-      ]
+      ],
+      "cookTime": "15 min"
     },
     {
       "id": 53,
@@ -3938,7 +4098,7 @@
       "cookTime": "30 min",
       "cookingMethod": "Batch cooking",
       "servings": 4,
-      "image": "/images/spaghetti-bolognese.jpg",
+      "image": "/images/spaghetti-bolognese.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -3957,7 +4117,7 @@
         },
         {
           "item": "tomato puree",
-          "amount": 6,
+          "amount": 2,
           "unit": "tbsp"
         },
         {
@@ -4012,7 +4172,7 @@
       "rating": 4.9,
       "ratingCount": 33,
       "servings": 4,
-      "image": "/images/pasta-carbonara.jpg",
+      "image": "/images/pasta-carbonara.webp",
       "ingredients": [
         {
           "item": "dried tagliatelle or spaghetti",
@@ -4036,8 +4196,8 @@
         },
         {
           "item": "ground black pepper",
-          "amount": 4,
-          "unit": "pinch"
+          "amount": 1,
+          "unit": "tsp"
         },
         {
           "item": "egg yolk",
@@ -4063,7 +4223,8 @@
           "step": 3,
           "instruction": "Whisk the egg yolks with most of the cheese in a bowl. Off the heat, add the drained pasta to the bacon, then quickly stir through the egg mixture with a splash of pasta water until creamy. Top with remaining cheese."
         }
-      ]
+      ],
+      "cookTime": "15 min"
     },
     {
       "id": 55,
@@ -4074,7 +4235,7 @@
       "cookTime": "35 min",
       "cookingMethod": "Batch cooking",
       "servings": 4,
-      "image": "/images/tomato-pasta-bake.jpg",
+      "image": "/images/tomato-pasta-bake.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -4098,8 +4259,8 @@
         },
         {
           "item": "dried oregano",
-          "amount": 4,
-          "unit": "pinch"
+          "amount": 1,
+          "unit": "tsp"
         },
         {
           "item": "salt and pepper",
@@ -4140,7 +4301,7 @@
       "rating": 4.7,
       "ratingCount": 57,
       "servings": 4,
-      "image": "/images/low-carb-shepherds-pie.jpg",
+      "image": "/images/low-carb-shepherds-pie.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -4236,7 +4397,8 @@
           "step": 3,
           "instruction": "Meanwhile preheat the grill to a medium-high heat. Pour the lamb mixture into an ovenproof dish and spread out in an even layer. Spoon the cauliflower mash over the top then scatter over the breadcrumbs and the parmesan and grill for 8-10 minutes until golden brown and bubbling. Leave to cool slightly then serve with a simple green salad."
         }
-      ]
+      ],
+      "cookTime": "45 min"
     },
     {
       "id": 57,
@@ -4246,7 +4408,7 @@
       "ratingCount": 76,
       "servings": 3,
       "note": "This recipe works best when making 3 servings at once.",
-      "image": "/images/one-pan-cheesy-beef-casserole.jpg",
+      "image": "/images/one-pan-cheesy-beef-casserole.webp",
       "ingredients": [
         {
           "item": "olive oil",
@@ -4312,7 +4474,8 @@
           "step": 3,
           "instruction": "Simmer over a low heat for 10 minutes then scatter over the cheese and jalapenos before serving. (If you like, you can place the dish under the grill for a few minutes before serving to make the cheese lovely and golden.)"
         }
-      ]
+      ],
+      "cookTime": "25 min"
     },
     {
       "id": 58,
@@ -4323,7 +4486,7 @@
       "cookTime": "25 min",
       "cookingMethod": "Family friendly",
       "servings": 4,
-      "image": "/images/quick-chicken-tacos.jpg",
+      "image": "/images/quick-chicken-tacos.webp",
       "ingredients": [
         {
           "item": "skinless chicken breast, cut into small chunks",
@@ -4367,7 +4530,7 @@
         },
         {
           "item": "red chilli, deseeded and finely chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "whole"
         },
         {
@@ -4377,7 +4540,7 @@
         },
         {
           "item": "coriander, chopped",
-          "amount": 4,
+          "amount": 1,
           "unit": "small_bunch"
         },
         {

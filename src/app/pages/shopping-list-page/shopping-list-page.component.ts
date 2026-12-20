@@ -1,73 +1,98 @@
-import { Component, inject, computed, signal } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MealPlanService } from '../../services/meal-plan.service';
 import { RecipeService } from '../../services/recipe.service';
 import { ShoppingListService } from '../../services/shopping-list.service';
 import { ExportService } from '../../services/export.service';
-import { ShoppingListTableComponent } from '../../components/shopping-list-table/shopping-list-table.component';
+import { ToastService } from '../../services/toast.service';
+import { ShoppingListItem } from '../../models/shopping-list.model';
 import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
 import { IconComponent } from '../../components/icon/icon.component';
 
 @Component({
   selector: 'app-shopping-list-page',
-  standalone: true,
-  imports: [ShoppingListTableComponent, EmptyStateComponent, IconComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, EmptyStateComponent, IconComponent],
   templateUrl: './shopping-list-page.component.html',
   styleUrl: './shopping-list-page.component.scss',
 })
 export class ShoppingListPageComponent {
-  private mealPlanService = inject(MealPlanService);
+  protected list = inject(ShoppingListService);
+  protected plan = inject(MealPlanService);
   private recipeService = inject(RecipeService);
-  private shoppingListService = inject(ShoppingListService);
-  private exportService = inject(ExportService);
+  private exporter = inject(ExportService);
+  private toast = inject(ToastService);
 
-  constructor(title: Title) {
-    title.setTitle('Shopping List — MealPlanner');
-  }
+  protected readonly canShare = this.exporter.canShare;
+  protected isLoading = computed(() => this.recipeService.recipes.isLoading() && this.plan.totalMeals() > 0);
+  protected total = computed(() => this.list.items().length);
+  protected allDone = computed(() => this.total() > 0 && this.list.remaining() === 0);
+  protected percent = computed(() => (this.total() ? Math.round((this.list.checkedCount() / this.total()) * 100) : 0));
 
-  recipes = computed(() => this.recipeService.recipes.value() ?? []);
-
-  generatedDate = computed(() => new Date().toLocaleDateString());
-
-  shoppingList = computed(() =>
-    this.shoppingListService.generate(
-      this.mealPlanService.mealPlan(),
-      this.recipes()
-    )
-  );
-
-  searchQuery = signal('');
-
-  filteredShoppingList = computed(() => {
-    const q = this.searchQuery().trim().toLowerCase();
-    const all = this.shoppingList();
-    if (!q) return all;
-    return all.filter((item) =>
-      item.item.toLowerCase().includes(q) ||
-      item.sources.some((s) => s.recipeName.toLowerCase().includes(q))
-    );
+  protected subtitle = computed(() => {
+    const meals = this.plan.totalMeals();
+    const recipes = this.plan.uniqueRecipes();
+    if (!meals) return this.total() ? 'Your own items' : 'Built from your weekly plan';
+    return `From ${meals} meal${meals === 1 ? '' : 's'} · ${recipes} recipe${recipes === 1 ? '' : 's'}`;
   });
 
-  hasItems = computed(() => this.shoppingList().length > 0);
+  /** Groups to show, leaving out ticked items when "Hide ticked" is on. */
+  protected groups = computed(() => {
+    const hide = this.list.hideChecked();
+    const checked = this.list.checked();
+    return this.list
+      .groups()
+      .map((g) => ({
+        ...g,
+        left: g.items.filter((i) => !checked.has(i.key)).length,
+        visible: hide ? g.items.filter((i) => !checked.has(i.key)) : g.items,
+      }))
+      .filter((g) => g.visible.length);
+  });
 
-  onSearch(event: Event): void {
-    this.searchQuery.set((event.target as HTMLInputElement).value);
+  protected draft = signal('');
+
+  addExtra(event: Event, input: HTMLInputElement): void {
+    event.preventDefault();
+    const name = this.draft().trim();
+    if (!name) return;
+    if (this.list.addExtra(name)) {
+      this.draft.set('');
+      input.value = '';
+      this.toast.show(`Added ${name}`);
+    } else {
+      this.toast.show(`${name} is already on your list`);
+    }
+    input.focus();
   }
 
-  clearSearch(): void {
-    this.searchQuery.set('');
+  removeExtra(item: ShoppingListItem): void {
+    this.list.removeExtra(item);
+    this.toast.show(`Removed ${item.name}`, { actionLabel: 'Undo', action: () => this.list.restoreExtra(item.name) });
   }
 
-  onExportCSV(): void {
-    this.exportService.downloadCSV(this.shoppingList());
+  uncheckAll(): void {
+    const before = [...this.list.checked()];
+    this.list.uncheckAll();
+    this.toast.show('Unticked everything', { actionLabel: 'Undo', action: () => this.list.setChecked(before) });
   }
 
-  onExportJSON(): void {
-    const exportData = this.shoppingListService.buildExport(
-      this.mealPlanService.mealPlan(),
-      this.recipes(),
-      this.shoppingList()
-    );
-    this.exportService.downloadJSON(exportData);
+  async share(): Promise<void> {
+    const text = this.list.asText();
+    const result = await this.exporter.share({ title: 'Shopping list', text });
+    if (result === 'unsupported') await this.copy();
+  }
+
+  async copy(): Promise<void> {
+    const ok = await this.exporter.copy(this.list.asText());
+    this.toast.show(ok ? 'Shopping list copied' : "Couldn't copy – try Share or Print instead");
+  }
+
+  print(): void {
+    window.print();
+  }
+
+  downloadCsv(): void {
+    this.exporter.downloadCSV(this.list.items(), this.list.checked());
   }
 }

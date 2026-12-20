@@ -1,3 +1,10 @@
 .main {
-  min-height: calc(100vh - 60px);
+  display: block;
+  min-height: calc(100dvh - var(--header-h) - var(--safe-top));
+  /* Leave room for the bottom tab bar and the home indicator on iPhone. */
+  padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom));
+
+  &:focus {
+    outline: none;
+  }
 }

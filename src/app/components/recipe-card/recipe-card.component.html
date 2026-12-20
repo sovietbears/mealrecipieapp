@@ -1,44 +1,47 @@
-<article
-  class="recipe-card"
-  [class]="'recipe-card recipe-card--' + recipe().category.toLowerCase().replace(' ', '-')"
-  tabindex="0"
-  role="button"
-  [attr.aria-label]="'View recipe: ' + recipe().name"
-  (click)="onView()"
->
-  <div class="recipe-card__image">
-    @if (recipe().image) {
-      <img [src]="recipe().image" [alt]="recipe().name" class="recipe-card__photo" />
-    } @else {
-      <app-category-icon [category]="recipe().category" />
+@let r = recipe();
+<article class="card" [attr.aria-labelledby]="titleId()">
+  <div class="card__media">
+    @if (thumb(); as src) {
+      <img
+        [src]="src"
+        alt=""
+        width="640"
+        height="480"
+        [attr.loading]="priority() ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="priority() ? 'high' : null"
+        decoding="async"
+      />
+    }
+    <span [class]="badgeClass() + ' card__badge'">{{ categoryLabel() }}</span>
+    @if (inPlan()) {
+      <span class="card__planned"><app-icon name="check" [size]="14" [strokeWidth]="2.5" />Planned</span>
     }
   </div>
 
-  <div class="recipe-card__content">
-    <app-category-badge [category]="recipe().category" />
-    <h3 class="recipe-card__title">{{ recipe().name }}</h3>
-
-    @if (recipe().rating) {
-      <app-star-rating [rating]="recipe().rating ?? 0" [count]="recipe().ratingCount ?? 0" />
-    }
-
-    <div class="recipe-card__meta">
-      @if (recipe().cookTime) {
-        <span class="meta-item">{{ recipe().cookTime }}</span>
+  <div class="card__body">
+    <h2 class="card__title" [id]="titleId()">
+      <!-- The whole card is clickable through this link's stretched hit area. -->
+      <a class="card__link" [routerLink]="['/recipes', r.id]">{{ r.name }}</a>
+    </h2>
+    <p class="card__meta">
+      @if (time(); as t) {
+        <span class="meta"><app-icon name="clock" [size]="15" /><span>{{ t }}</span></span>
       }
-      @if (recipe().cookingMethod) {
-        <span class="meta-item">{{ recipe().cookingMethod }}</span>
+      @if (r.rating) {
+        <span class="meta meta--rating">
+          <app-icon name="star" [size]="15" />
+          <span aria-hidden="true">{{ r.rating }}</span>
+          <span class="visually-hidden">Rated {{ r.rating }} out of 5</span>
+        </span>
       }
-      <span class="meta-item">Serves {{ recipe().servings }}</span>
-    </div>
-
-    <div class="recipe-card__actions">
-      <button class="btn-ghost" type="button" (click)="onView(); $event.stopPropagation()">
-        View Recipe
-      </button>
-      <button class="btn-primary" type="button" (click)="onAddToPlan(); $event.stopPropagation()">
-        Add to Plan
-      </button>
-    </div>
+      <span class="meta meta--serves">
+        <app-icon name="users" [size]="15" />
+        <span>Serves {{ r.servings }}</span>
+      </span>
+    </p>
   </div>
+
+  <button type="button" class="card__add" (click)="addToPlan.emit(r)" [attr.aria-label]="'Add ' + r.name + ' to plan'">
+    <app-icon name="plus" [size]="22" [strokeWidth]="2.25" />
+  </button>
 </article>

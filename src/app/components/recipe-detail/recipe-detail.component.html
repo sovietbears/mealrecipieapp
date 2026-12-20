@@ -1,86 +1,130 @@
-<dialog class="recipe-detail" open (close)="goBack()">
-  <div class="detail-backdrop" (click)="goBack()"></div>
-
-  <div class="detail-content">
-    <button type="button" class="close-btn" (click)="goBack()" aria-label="Close recipe details">
-      <app-icon name="close" [size]="16" [strokeWidth]="2" />
+@let r = recipe();
+<dialog
+  appModal
+  class="sheet sheet--full recipe-sheet"
+  aria-labelledby="recipe-title"
+  (closed)="closed.emit()"
+>
+  <!-- Floating bar: stays put while the recipe scrolls underneath it. -->
+  <div class="bar" [class.bar--solid]="compact()">
+    <span class="sheet__grabber bar__grabber" aria-hidden="true"></span>
+    <button type="button" class="icon-btn icon-btn--overlay" (click)="close()" aria-label="Close recipe">
+      <app-icon name="close" [size]="20" [strokeWidth]="2.25" />
     </button>
+    <p class="bar__title" aria-hidden="true">{{ r.name }}</p>
+    <button type="button" class="icon-btn icon-btn--overlay" (click)="share()" aria-label="Share recipe">
+      <app-icon name="share" [size]="20" [strokeWidth]="2" />
+    </button>
+  </div>
 
-    <div class="detail-hero" [class]="'detail-hero detail-hero--' + recipe().category.toLowerCase().replace(' ', '-')">
-      @if (recipe().image) {
-        <img [src]="recipe().image" [alt]="recipe().name" class="detail-hero__photo" />
-      } @else {
-        <app-category-icon [category]="recipe().category" />
+  <div class="scroller" (scroll)="onScroll($event)">
+    <div class="hero">
+      @if (r.image) {
+        <img [src]="r.image" alt="" width="1200" height="900" decoding="async" fetchpriority="high" />
       }
     </div>
 
-    <div class="detail-body">
-      <div class="detail-header">
-        <app-category-badge [category]="recipe().category" />
-        <h2 class="detail-title">{{ recipe().name }}</h2>
+    <div class="content">
+      <header class="intro">
+        <span [class]="badgeClass()">{{ categoryLabel() }}</span>
+        <h2 id="recipe-title" class="title">{{ r.name }}</h2>
 
-        @if (recipe().rating) {
-          <div class="detail-rating">
-            <span class="star">★</span>
-            <span>{{ recipe().rating }}</span>
-            @if (recipe().ratingCount) {
-              <span class="count">({{ recipe().ratingCount }} ratings)</span>
+        <ul class="facts" role="list">
+          @if (time(); as t) {
+            <li><app-icon name="clock" [size]="18" /><span>{{ t }}</span></li>
+          }
+          @if (r.rating) {
+            <li>
+              <app-icon name="star" [size]="18" class="star" />
+              <span aria-hidden="true">{{ r.rating }}@if (r.ratingCount) { <span class="muted"> ({{ r.ratingCount }})</span>}</span>
+              <span class="visually-hidden">Rated {{ r.rating }} out of 5@if (r.ratingCount) {, from {{ r.ratingCount }} ratings}</span>
+            </li>
+          }
+          @if (r.cookingMethod) {
+            <li><app-icon name="info" [size]="18" /><span>{{ r.cookingMethod }}</span></li>
+          }
+        </ul>
+
+        @if (plannedSlots().length) {
+          <p class="planned">
+            <app-icon name="check-circle" [size]="18" />
+            <span>In your plan: {{ plannedSlots().join(', ') }}</span>
+          </p>
+        }
+
+        @if (r.note) {
+          <p class="note">
+            <app-icon name="info" [size]="18" />
+            <span>{{ r.note }}</span>
+          </p>
+        }
+      </header>
+
+      <div class="columns">
+        <section class="block" aria-labelledby="ingredients-title">
+          <div class="block__head">
+            <h3 id="ingredients-title" class="block__title">Ingredients</h3>
+            <app-servings-stepper [value]="servings()" (valueChange)="servings.set($event)" />
+          </div>
+          <p class="block__hint">
+            For {{ servings() }} serving{{ servings() === 1 ? '' : 's' }}@if (scaled()) {
+              · <button type="button" class="link-btn" (click)="servings.set(r.servings)">Reset to {{ r.servings }}</button>
+            }
+          </p>
+          <app-ingredient-list [ingredients]="r.ingredients" [baseServings]="r.servings" [targetServings]="servings()" />
+        </section>
+
+        <section class="block" aria-labelledby="method-title">
+          <div class="block__head">
+            <h3 id="method-title" class="block__title">Method</h3>
+            @if (wakeLock.supported) {
+              <button
+                type="button"
+                class="chip awake"
+                [attr.aria-pressed]="wakeLock.active()"
+                (click)="toggleAwake()"
+              >
+                <app-icon name="screen" [size]="16" />
+                Keep screen on
+              </button>
             }
           </div>
-        }
-
-        @if (recipe().note) {
-          <div class="detail-note">{{ recipe().note }}</div>
-        }
-
-        <div class="detail-meta">
-          @if (recipe().cookTime) {
-            <span class="meta-tag">
-              <app-icon name="clock" [size]="13" [strokeWidth]="2" />
-              <span>{{ recipe().cookTime }}</span>
-            </span>
-          }
-          <span class="meta-tag">
-            <app-icon name="plate" [size]="13" [strokeWidth]="2" />
-            <span>{{ servingsText() }}</span>
-          </span>
-          @if (recipe().cookingMethod) {
-            <span class="meta-tag">
-              <app-icon name="flame" [size]="13" [strokeWidth]="2" />
-              <span>{{ recipe().cookingMethod }}</span>
-            </span>
-          }
-        </div>
-      </div>
-
-      <div class="servings-section">
-        <label>Adjust servings</label>
-        <app-servings-control
-          [servings]="currentServings()"
-          (servingsChange)="onServingsChange($event)"
-        />
-      </div>
-
-      <div class="detail-section">
-        <h3 class="section-title">Ingredients</h3>
-        <app-ingredient-list
-          [ingredients]="recipe().ingredients"
-          [baseServings]="recipe().servings"
-          [targetServings]="currentServings()"
-        />
-      </div>
-
-      <div class="detail-section">
-        <h3 class="section-title">Method</h3>
-        <app-method-steps [steps]="recipe().method" />
-      </div>
-
-      <div class="detail-actions">
-        <button type="button" class="btn-primary" (click)="onAddToPlan()">
-          Add to my week
-        </button>
-        <button type="button" class="btn-ghost" (click)="goBack()">Close</button>
+          <p class="block__hint">Tap a step to mark it done.</p>
+          <app-method-steps [steps]="r.method" />
+        </section>
       </div>
     </div>
   </div>
+
+  <footer class="sheet__foot foot">
+    @if (added()) {
+      <p class="foot__done" role="status">
+        <app-icon name="check-circle" [size]="20" />
+        <span>Added to {{ addedLabel() }}</span>
+      </p>
+      <button type="button" class="btn-tonal" (click)="viewPlan()">
+        View plan
+        <app-icon name="arrow-right" [size]="18" />
+      </button>
+    } @else {
+      <button type="button" class="btn-primary btn-block" (click)="adding.set(true)">
+        <app-icon name="calendar" [size]="18" />
+        Add to plan
+      </button>
+    }
+  </footer>
+
+  <p class="visually-hidden" role="status" aria-live="polite">{{ status() }}</p>
+  @if (status()) {
+    <p class="flash" aria-hidden="true">{{ status() }}</p>
+  }
 </dialog>
+
+@if (adding()) {
+  <app-add-meal-dialog
+    [recipeId]="r.id"
+    [initialServings]="servings()"
+    (added)="onAdded($event)"
+    (closed)="adding.set(false)"
+  />
+}

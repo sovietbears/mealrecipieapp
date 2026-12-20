@@ -1,6 +1,12 @@
-<div class="empty-state">
-  <div class="icon-wrap">
-    <app-icon [name]="icon()" [size]="32" [strokeWidth]="1.5" />
+<div class="empty">
+  <div class="empty__icon" aria-hidden="true">
+    <app-icon [name]="icon()" [size]="30" [strokeWidth]="1.6" />
   </div>
-  <p class="message">{{ message() }}</p>
+  @if (title()) {
+    <h2 class="empty__title">{{ title() }}</h2>
+  }
+  <p class="empty__msg">{{ message() }}</p>
+  <div class="empty__actions">
+    <ng-content />
+  </div>
 </div>

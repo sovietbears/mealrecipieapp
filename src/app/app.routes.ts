@@ -9,11 +9,10 @@ export const routes: Routes = [
   {
     path: 'recipes',
     component: RecipesPageComponent,
-    children: [
-      { path: ':id', component: RecipeDetailRouteComponent },
-    ],
+    title: 'Recipes',
+    children: [{ path: ':id', component: RecipeDetailRouteComponent }],
   },
-  { path: 'plan', component: MealPlanPageComponent },
-  { path: 'list', component: ShoppingListPageComponent },
+  { path: 'plan', component: MealPlanPageComponent, title: 'Weekly plan' },
+  { path: 'list', component: ShoppingListPageComponent, title: 'Shopping list' },
   { path: '**', redirectTo: '/recipes' },
 ];

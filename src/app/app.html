@@ -1,4 +1,7 @@
-<app-app-header />
-<main class="main">
+<a class="skip-link" href="#main" (click)="skipToMain($event)">Skip to main content</a>
+<app-header />
+<main id="main" class="main" tabindex="-1">
   <router-outlet />
 </main>
+<app-tab-bar />
+<app-toast-host />

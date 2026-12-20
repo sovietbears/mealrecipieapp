@@ -1,86 +1,112 @@
-import {
-  Component,
-  input,
-  output,
-  inject,
-  signal,
-  computed,
-  effect,
-  HostListener,
-  OnInit,
-  OnDestroy,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { Recipe } from '../../models/recipe.model';
-import { ServingsControlComponent } from '../servings-control/servings-control.component';
+import { CATEGORY_LABELS, Recipe } from '../../models/recipe.model';
+import { DAY_LABELS, MEAL_LABELS, MealPlanEntry } from '../../models/meal-plan.model';
+import { MealPlanService } from '../../services/meal-plan.service';
+import { ExportService } from '../../services/export.service';
+import { categoryClass, cookTimeLabel } from '../../services/recipe.service';
+import { ModalDirective } from '../../directives/modal.directive';
+import { injectWakeLock } from '../../utils/wake-lock';
+import { IconComponent } from '../icon/icon.component';
 import { IngredientListComponent } from '../ingredient-list/ingredient-list.component';
 import { MethodStepsComponent } from '../method-steps/method-steps.component';
-import { CategoryBadgeComponent } from '../category-badge/category-badge.component';
-import { CategoryIconComponent } from '../category-icon/category-icon.component';
-import { IconComponent } from '../icon/icon.component';
+import { ServingsStepperComponent } from '../servings-stepper/servings-stepper.component';
+import { AddMealDialogComponent } from '../add-meal-dialog/add-meal-dialog.component';
 
+/** Full recipe in a sheet over the recipe list (bottom sheet on iPhone, centred on iPad). */
 @Component({
   selector: 'app-recipe-detail',
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    ServingsControlComponent,
+    ModalDirective,
+    IconComponent,
     IngredientListComponent,
     MethodStepsComponent,
-    CategoryBadgeComponent,
-    CategoryIconComponent,
-    IconComponent,
+    ServingsStepperComponent,
+    AddMealDialogComponent,
   ],
   templateUrl: './recipe-detail.component.html',
   styleUrl: './recipe-detail.component.scss',
 })
-export class RecipeDetailComponent implements OnInit, OnDestroy {
+export class RecipeDetailComponent {
   recipe = input.required<Recipe>();
-  close = output<void>();
-  addToPlan = output<Recipe>();
+  closed = output<void>();
 
   private router = inject(Router);
+  private mealPlan = inject(MealPlanService);
+  private exporter = inject(ExportService);
+  protected modal = viewChild.required(ModalDirective);
+  protected wakeLock = injectWakeLock();
 
-  currentServings = signal(4);
+  protected servings = signal(4);
+  protected compact = signal(false);
+  protected adding = signal(false);
+  protected added = signal<MealPlanEntry | null>(null);
+  protected status = signal('');
 
-  servingsText = computed(() => {
-    const s = this.currentServings();
-    const base = this.recipe().servings;
-    return s === base ? `Serves ${s}` : `Serves ${s} (originally ${base})`;
+  protected categoryLabel = computed(() => CATEGORY_LABELS[this.recipe().category]);
+  protected badgeClass = computed(() => categoryClass(this.recipe()));
+  protected time = computed(() => cookTimeLabel(this.recipe()));
+  protected scaled = computed(() => this.servings() !== this.recipe().servings);
+
+  /** Where this recipe already sits in the week, e.g. "Monday dinner, Thursday lunch". */
+  protected plannedSlots = computed(() => {
+    const id = this.recipe().id;
+    return this.mealPlan
+      .mealPlan()
+      .filter((e) => e.recipeId === id)
+      .map((e) => `${DAY_LABELS[e.day]} ${MEAL_LABELS[e.mealType].toLowerCase()}`);
+  });
+
+  protected addedLabel = computed(() => {
+    const e = this.added();
+    return e ? `${DAY_LABELS[e.day]} ${MEAL_LABELS[e.mealType].toLowerCase()}` : '';
   });
 
   constructor() {
     effect(() => {
-      this.currentServings.set(this.recipe().servings);
+      this.servings.set(this.recipe().servings);
+      this.added.set(null);
     });
   }
 
-  ngOnInit(): void {
-    document.body.style.overflow = 'hidden';
+  close(): void {
+    this.modal().close();
   }
 
-  ngOnDestroy(): void {
-    document.body.style.overflow = '';
+  onScroll(event: Event): void {
+    const top = (event.target as HTMLElement).scrollTop;
+    this.compact.set(top > 180);
   }
 
-  @HostListener('document:keydown.escape', ['$event'])
-  onEscape(event: Event): void {
-    event.preventDefault();
-    this.goBack();
+  onAdded(entry: MealPlanEntry): void {
+    this.added.set(entry);
   }
 
-  onServingsChange(servings: number): void {
-    this.currentServings.set(servings);
+  viewPlan(): void {
+    // Opened from the plan itself: just close to reveal it.
+    if (this.router.url.startsWith('/plan')) this.close();
+    else this.router.navigate(['/plan']);
   }
 
-  onAddToPlan(): void {
-    this.addToPlan.emit(this.recipe());
+  async share(): Promise<void> {
+    const r = this.recipe();
+    const url = `${location.origin}/recipes/${r.id}`;
+    const result = await this.exporter.share({ title: r.name, text: `${r.name} – a recipe from MealPlanner`, url });
+    if (result !== 'unsupported') return;
+    const copied = await this.exporter.copy(url);
+    this.announce(copied ? 'Link copied' : "Couldn't copy the link");
   }
 
-  onClose(): void {
-    this.close.emit();
+  async toggleAwake(): Promise<void> {
+    await this.wakeLock.toggle();
+    this.announce(this.wakeLock.active() ? 'Screen will stay on while this recipe is open' : 'Screen can sleep again');
   }
 
-  goBack(): void {
-    this.router.navigate(['/recipes']);
+  private statusTimer?: ReturnType<typeof setTimeout>;
+  private announce(message: string): void {
+    clearTimeout(this.statusTimer);
+    this.status.set(message);
+    this.statusTimer = setTimeout(() => this.status.set(''), 3500);
   }
 }

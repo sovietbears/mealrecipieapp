@@ -1,65 +1,38 @@
-@use 'variables' as *;
-
+/* Playfair Display (SIL OFL, see /fonts/OFL.txt) is self-hosted so headings
+   render offline and without a third-party request. Body text uses the
+   platform UI font — SF Pro on iPhone and iPad. */
 @font-face {
   font-family: 'Playfair Display';
   font-style: normal;
-  font-weight: 600;
+  font-weight: 600 800;
   font-display: swap;
-  src: url('https://fonts.gstatic.com/s/playfairdisplay/v37/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvXDXbtXK-F2qC0s.woff2')
-    format('woff2');
-}
-
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/playfairdisplay/v37/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvXDXbtXK-F2qC0s.woff2')
-    format('woff2');
-}
-
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2')
-    format('woff2');
-}
-
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2')
-    format('woff2');
-}
-
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2')
-    format('woff2');
+  src: url('/fonts/playfair-display-latin.woff2') format('woff2');
 }
 
 :root {
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
-  --text-hero: 2.25rem;
-  --text-h1: 1.875rem;
-  --text-h2: 1.5rem;
-  --text-h3: 1.125rem;
+  /* Fluid type scale (rem based so it follows the user's text size). */
+  --text-hero: clamp(1.875rem, 1.45rem + 1.8vw, 2.5rem);
+  --text-h1: clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem);
+  --text-h2: 1.375rem;
+  --text-h3: 1.0625rem;
   --text-body: 1rem;
-  --text-small: 0.875rem;
-  --text-xs: 0.75rem;
-  --text-2xs: 0.6875rem;
+  --text-small: 0.9375rem;
+  --text-xs: 0.8125rem;
+  --text-2xs: 0.75rem;
 
-  --leading-tight: 1.2;
-  --leading-snug: 1.35;
-  --leading-normal: 1.6;
-  --leading-relaxed: 1.75;
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+}
+
+/* iOS Dynamic Type: honour the Text Size set in iOS Settings. Everything is
+   sized in rem, so the whole interface scales with it. */
+@supports (font: -apple-system-body) {
+  html {
+    font: -apple-system-body;
+  }
 }

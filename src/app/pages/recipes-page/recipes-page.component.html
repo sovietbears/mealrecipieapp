@@ -1,82 +1,109 @@
-<div class="recipes-page">
-  <div class="page-header">
-    <h1 class="page-title">Recipes</h1>
-    <p class="page-subtitle">Browse and build your meal plan</p>
-  </div>
+<div class="page recipes-page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title" id="page-title" tabindex="-1">Recipes</h1>
+      <p class="page-subtitle">Find something tasty and add it to your week.</p>
+    </div>
+  </header>
 
-  <div class="search-bar">
-    <div class="search-wrapper">
-      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-      </svg>
+  <div class="toolbar" role="search" aria-label="Filter recipes">
+    <div class="search-field">
+      <app-icon class="search-field__icon" name="search" [size]="20" />
+      <label for="recipe-search" class="visually-hidden">Search recipes or ingredients</label>
       <input
+        #searchInput
+        id="recipe-search"
         type="search"
-        class="search-input"
-        placeholder="Search recipes..."
-        [value]="searchQuery()"
+        placeholder="Search recipes or ingredients"
+        autocomplete="off"
+        enterkeyhint="search"
+        [value]="filters.query()"
         (input)="onSearch($event)"
       />
+      @if (filters.query()) {
+        <button type="button" class="icon-btn search-field__clear" aria-label="Clear search" (click)="clearSearch(searchInput)">
+          <app-icon name="close" [size]="18" [strokeWidth]="2" />
+        </button>
+      }
+    </div>
+
+    <div class="filters">
+      <div class="chip-row" role="group" aria-label="Category">
+        @for (cat of categories; track cat) {
+          <button
+            type="button"
+            class="chip"
+            [attr.aria-pressed]="filters.category() === cat"
+            (click)="filters.category.set(cat)"
+          >
+            {{ categoryLabels[cat] }}
+          </button>
+        }
+        <span class="chip-divider" aria-hidden="true"></span>
+        <button type="button" class="chip" [attr.aria-pressed]="filters.quickOnly()" (click)="filters.quickOnly.set(!filters.quickOnly())">
+          <app-icon name="clock" [size]="16" />
+          30 min or less
+        </button>
+      </div>
+
+      <div class="sort">
+        <label for="recipe-sort" class="sort__label">Sort</label>
+        <select id="recipe-sort" class="sort__select" [value]="filters.sort()" (change)="onSort($event)">
+          @for (opt of sortOptions; track opt.key) {
+            <option [value]="opt.key" [selected]="filters.sort() === opt.key">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
     </div>
   </div>
 
-  <div class="category-filters">
-    @for (cat of categories; track cat) {
-      <button
-        type="button"
-        class="filter-pill"
-        [class.filter-pill--active]="selectedCategory() === cat"
-        (click)="onCategoryChange(cat)"
-      >
-        {{ categoryLabels[cat] }}
-      </button>
+  <p class="results" aria-live="polite" aria-atomic="true">
+    {{ resultSummary() }}
+    @if (filters.active() && filteredRecipes().length) {
+      <button type="button" class="link-btn" (click)="filters.reset()">Clear filters</button>
     }
-  </div>
+  </p>
 
-  <div class="results-count">
-    {{ filteredRecipes().length }} recipe{{ filteredRecipes().length !== 1 ? 's' : '' }}
-  </div>
-
-  @if (isLoading()) {
-    <div class="recipe-grid">
-      @for (_ of [0, 1, 2, 3, 4, 5, 6, 7]; track $index) {
-        <div class="skeleton-card">
-          <div class="skeleton-card__image"></div>
-          <div class="skeleton-card__body">
-            <div class="skeleton-line skeleton-line--badge"></div>
-            <div class="skeleton-line skeleton-line--title"></div>
-            <div class="skeleton-line skeleton-line--meta"></div>
-            <div class="skeleton-line skeleton-line--btn"></div>
-          </div>
+  @if (hasError()) {
+    <app-empty-state icon="alert" title="Recipes didn't load" message="Check your connection and try again.">
+      <button type="button" class="btn-primary" (click)="retry()">
+        <app-icon name="refresh" [size]="18" />
+        Try again
+      </button>
+    </app-empty-state>
+  } @else if (isLoading()) {
+    <div class="grid" aria-hidden="true">
+      @for (i of skeletons; track i) {
+        <div class="skeleton">
+          <div class="skeleton__img"></div>
+          <div class="skeleton__line"></div>
+          <div class="skeleton__line skeleton__line--short"></div>
         </div>
       }
     </div>
+    <p class="visually-hidden" role="status">Loading recipes…</p>
+  } @else if (filteredRecipes().length === 0) {
+    <app-empty-state icon="search" title="No recipes found" message="Try a different word, or clear the filters to see everything.">
+      <button type="button" class="btn-primary" (click)="filters.reset()">Clear filters</button>
+    </app-empty-state>
+  } @else {
+    <ul class="grid" role="list">
+      @for (recipe of filteredRecipes(); track recipe.id; let i = $index) {
+        <li>
+          <app-recipe-card
+            [recipe]="recipe"
+            [inPlan]="mealPlan.plannedRecipeIds().has(recipe.id)"
+            [priority]="i < 4"
+            (addToPlan)="openAdd($event)"
+          />
+        </li>
+      }
+    </ul>
   }
-
-  @if (hasError()) {
-    <app-empty-state message="Failed to load recipes. Please refresh and try again." icon="alert" />
-  }
-
-  @if (!isLoading() && filteredRecipes().length === 0) {
-    <app-empty-state message="No recipes found. Try a different search or filter." icon="search" />
-  }
-
-  <div class="recipe-grid">
-    @for (recipe of filteredRecipes(); track recipe.id) {
-      <app-recipe-card
-        [recipe]="recipe"
-        (view)="onViewRecipe($event)"
-        (addToPlan)="onAddToPlanFromPopup($event)"
-      />
-    }
-  </div>
 
   <router-outlet />
 
-  @if (showAddDialog() && dialogRecipeId() != null) {
-    <app-add-meal-dialog
-      [initialRecipeId]="dialogRecipeId()"
-      (close)="closeAddDialog()"
-      (added)="onMealAdded()"
-    />
+  @if (addingRecipe(); as r) {
+    <app-add-meal-dialog [recipeId]="r.id" (added)="onAdded($event)" (closed)="addingRecipe.set(null)" />
   }
 </div>
